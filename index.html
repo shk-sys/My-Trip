@@ -1,0 +1,2854 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Trip (마이트립) - 나만의 정체성 탐색 여행</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Jua & Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-display: 'Jua', sans-serif;
+      --font-body: 'Noto Sans KR', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: #E6F4FA;
+      color: #3D352E;
+      overflow-x: hidden;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .font-display {
+      font-family: var(--font-display);
+      letter-spacing: 0.02em;
+    }
+
+    /* 3D 클레이 질감 효과 */
+    .clay-card {
+      background: linear-gradient(145deg, #ffffff, #f7f3eb);
+      box-shadow:
+        0 14px 28px rgba(74, 59, 44, 0.12),
+        0 4px 10px rgba(74, 59, 44, 0.06),
+        inset 0 3px 6px rgba(255, 255, 255, 0.9),
+        inset 0 -4px 8px rgba(214, 203, 186, 0.45);
+      border-radius: 28px;
+    }
+
+    .clay-badge-red {
+      background: linear-gradient(180deg, #E25B45 0%, #C63D27 100%);
+      box-shadow:
+        0 6px 14px rgba(198, 61, 39, 0.35),
+        inset 0 3px 4px rgba(255, 190, 175, 0.55),
+        inset 0 -4px 6px rgba(135, 30, 15, 0.4);
+      border-radius: 18px;
+    }
+
+    .clay-btn-yellow {
+      background: linear-gradient(180deg, #FBD15B 0%, #F2B327 100%);
+      box-shadow:
+        0 8px 18px rgba(217, 148, 18, 0.35),
+        inset 0 3px 5px rgba(255, 250, 220, 0.8),
+        inset 0 -4px 7px rgba(186, 118, 8, 0.45);
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease;
+    }
+    .clay-btn-yellow:hover:not(:disabled) {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow:
+        0 12px 22px rgba(217, 148, 18, 0.42),
+        inset 0 3px 5px rgba(255, 250, 220, 0.9),
+        inset 0 -4px 7px rgba(186, 118, 8, 0.45);
+    }
+    .clay-btn-yellow:active:not(:disabled) {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .clay-btn-green {
+      background: linear-gradient(180deg, #74C67A 0%, #4FA356 100%);
+      box-shadow:
+        0 8px 18px rgba(79, 163, 86, 0.35),
+        inset 0 3px 5px rgba(210, 250, 215, 0.75),
+        inset 0 -4px 7px rgba(45, 110, 52, 0.45);
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease;
+    }
+    .clay-btn-green:hover:not(:disabled) {
+      transform: translateY(-3px) scale(1.02);
+    }
+    .clay-btn-green:active:not(:disabled) {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .clay-btn-blue {
+      background: linear-gradient(180deg, #6EB5FF 0%, #428CE0 100%);
+      box-shadow:
+        0 8px 18px rgba(66, 140, 224, 0.35),
+        inset 0 3px 5px rgba(215, 238, 255, 0.75),
+        inset 0 -4px 7px rgba(34, 92, 163, 0.45);
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease;
+    }
+    .clay-btn-blue:hover:not(:disabled) {
+      transform: translateY(-3px) scale(1.02);
+    }
+    .clay-btn-blue:active:not(:disabled) {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .clay-btn-wood {
+      background: linear-gradient(180deg, #A97E56 0%, #835C39 100%);
+      box-shadow:
+        0 6px 14px rgba(102, 68, 38, 0.3),
+        inset 0 2px 4px rgba(235, 205, 175, 0.5),
+        inset 0 -3px 5px rgba(78, 50, 26, 0.45);
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .clay-btn-wood:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    /* 캠핑카 내부 인터랙티브 오브젝트 호버 및 부유 애니메이션 */
+    .interactive-prop {
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease;
+    }
+    .interactive-prop:hover {
+      transform: translateY(-6px) scale(1.03);
+      filter: drop-shadow(0 14px 18px rgba(61, 43, 25, 0.26));
+    }
+    .interactive-prop:active {
+      transform: translateY(-1px) scale(0.99);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.4s ease-in-out infinite;
+    }
+
+    @keyframes fairyBounce {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-8px) rotate(1.5deg); }
+    }
+    .animate-fairy {
+      animation: fairyBounce 2.8s ease-in-out infinite;
+    }
+
+    @keyframes eggWobble {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-7deg) scale(1.04); }
+      40% { transform: rotate(7deg) scale(1.04); }
+      60% { transform: rotate(-4deg) scale(1.02); }
+      80% { transform: rotate(4deg) scale(1.02); }
+    }
+    .animate-egg-wobble {
+      animation: eggWobble 0.9s ease-in-out;
+    }
+
+    @keyframes bounceCamper {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-8px) scale(1.04); }
+    }
+    .animate-camper {
+      animation: bounceCamper 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.92); opacity: 0.85; }
+      70% { transform: scale(1.22); opacity: 0; }
+      100% { transform: scale(1.22); opacity: 0; }
+    }
+    .pulse-ring::before {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border-radius: 9999px;
+      border: 3px solid #F59E0B;
+      animation: pulseRing 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+      pointer-events: none;
+    }
+
+    /* 종이 수첩 줄노트 패턴 */
+    .journal-paper {
+      background-color: #FCF8EE;
+      background-image: linear-gradient(to bottom, transparent 31px, #E6DEC8 32px);
+      background-size: 100% 32px;
+      box-shadow:
+        0 18px 36px rgba(62, 48, 32, 0.16),
+        inset 0 2px 6px rgba(255, 255, 255, 0.9);
+    }
+
+    /* 도장 찍히는 애니메이션 */
+    @keyframes stampPop {
+      0% { transform: scale(2.2) rotate(-18deg); opacity: 0; }
+      60% { transform: scale(0.92) rotate(-6deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-8deg); opacity: 1; }
+    }
+    .stamp-animate {
+      animation: stampPop 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 꽃가루 애니메이션 */
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+    .confetti-piece {
+      position: fixed;
+      top: -20px;
+      z-index: 60;
+      pointer-events: none;
+      animation: confettiFall linear forwards;
+    }
+
+    /* 미해금 요정 실루엣 효과 */
+    .fairy-silhouette {
+      filter: brightness(0.18) opacity(0.35);
+    }
+
+    /* 스크롤바 커스텀 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F3EDE0;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBBBA0;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B09D7E;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-amber-200">
+
+  <!-- 전체 앱 컨테이너 -->
+  <div id="app" class="w-full min-h-screen flex flex-col"></div>
+
+  <!-- 공통 확인/안내/요정 팝업 모달 컨테이너 -->
+  <div id="modal-root" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-900/50 backdrop-blur-xs transition-opacity">
+    <div id="modal-box" class="clay-card max-w-lg w-full p-6 sm:p-8 text-center border-4 border-amber-100 transform transition-all max-h-[90vh] overflow-y-auto">
+      <!-- 동적 모달 내용 -->
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * 마이트립 (My Trip) - 데이터 및 상태 관리 모듈 (정체성 요정 콰미 통합)
+     * ============================================================================
+     */
+    const STORAGE_KEY = 'mytrip_youth_app_state_v2';
+
+    // 계절별 정체성 요정 설정 (첨부 이미지 기반 4계절 요정 디자인 그대로 반영)
+    const SEASONS = {
+      spring: {
+        id: 'spring',
+        name: '봄 요정',
+        months: [3, 4, 5],
+        symbolName: '분홍 꽃송이',
+        eggBg: '#F49894',
+        eggHighlight: '#FBC2BF',
+        bodyFill: '#FCE6E8',
+        cheekFill: '#F7A3AC',
+        accentFill: '#F49894',
+        badgeClass: 'bg-pink-100 text-pink-800 border-pink-300',
+        greeting: '따스한 봄햇살과 꽃향기를 닮은 분홍 꽃 요정이에요!'
+      },
+      summer: {
+        id: 'summer',
+        name: '여름 요정',
+        months: [6, 7, 8],
+        symbolName: '초록 나뭇잎',
+        eggBg: '#A6CE8C',
+        eggHighlight: '#CBE5B8',
+        bodyFill: '#E8F6E0',
+        cheekFill: '#9ED489',
+        accentFill: '#8AC46C',
+        badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+        greeting: '싱그러운 초록 잎사귀처럼 생기 넘치는 나뭇잎 요정이에요!'
+      },
+      autumn: {
+        id: 'autumn',
+        name: '가을 요정',
+        months: [9, 10, 11],
+        symbolName: '노란 은행잎',
+        eggBg: '#F6CC6B',
+        eggHighlight: '#FCE29F',
+        bodyFill: '#FDF6DC',
+        cheekFill: '#F7CE68',
+        accentFill: '#F2B938',
+        badgeClass: 'bg-amber-100 text-amber-800 border-amber-300',
+        greeting: '포근한 햇살과 황금빛 은행잎을 닮은 은행잎 요정이에요!'
+      },
+      winter: {
+        id: 'winter',
+        name: '겨울 요정',
+        months: [12, 1, 2],
+        symbolName: '하늘 눈꽃',
+        eggBg: '#9ECDF0',
+        eggHighlight: '#CBE6FA',
+        bodyFill: '#E1F2FC',
+        cheekFill: '#8BC4EE',
+        accentFill: '#9ECDF0',
+        badgeClass: 'bg-sky-100 text-sky-800 border-sky-300',
+        greeting: '맑고 반짝이는 겨울 눈꽃을 닮은 눈꽃 요정이에요!'
+      }
+    };
+
+    // 사용자 제공 5개 마을 및 각 마을당 3개 질문 (원문 100% 보존)
+    const VILLAGES = [
+      {
+        id: 'me',
+        order: 1,
+        shortName: '나',
+        name: '나 마을',
+        themeColor: '#69B568',
+        islandBg: 'from-emerald-100 to-green-200',
+        badgeBg: 'bg-emerald-600',
+        description: '나의 소중한 경험과 빛나는 모습을 발견하는 곳',
+        fairyPrompt: '나에 관한 이야기를 하나씩 발견해 볼까요?',
+        fairyPropLabel: '기본 요정 (나 마을 탄생)',
+        questions: [
+          '지금까지 가장 기억이| 남는 활동은 무엇인가요?',
+          '여행을 하면서 새롭게 알게 된 나의 모습은 무엇인가요?',
+          '앞으로의 나에게 어떤 응원의 말을 전하고 싶나요?'
+        ]
+      },
+      {
+        id: 'family',
+        order: 2,
+        shortName: '가족',
+        name: '가족 마을',
+        themeColor: '#EAB308',
+        islandBg: 'from-amber-100 to-yellow-200',
+        badgeBg: 'bg-amber-500',
+        description: '함께 웃고 기대었던 따뜻한 가족의 기억을 떠올리는 곳',
+        fairyPrompt: '가족과 함께했던 소중한 기억을 떠올려 봐요!',
+        fairyPropLabel: '빨간 풍선을 든 가족 요정',
+        questions: [
+          '가족을 떠올리면 무엇이 생각나나요?',
+          '함께했던 기억 중 마음에 남는 순간은 언제인가요?',
+          '가족에게 어떤 마음이나 행동을 전하고 싶나요'
+        ]
+      },
+      {
+        id: 'friends',
+        order: 3,
+        shortName: '친구/학교',
+        name: '친구 마을',
+        themeColor: '#4F8FE6',
+        islandBg: 'from-sky-100 to-blue-200',
+        badgeBg: 'bg-blue-600',
+        description: '함께 어울리며 마음을 나누는 친구들과의 이야기',
+        fairyPrompt: '친구들과 함께한 이야기를 기록해 봐요!',
+        fairyPropLabel: '안경·연필·파란 책 친구 요정',
+        questions: [
+          '나와 친구가 함꼐 좋아하는 것은 무엇인가요?',
+          '친구들과 다리를 만들 때 나는 무엇을 했나요?',
+          '진구들과 함께하면서 기역에 남는 순간은 언제인가요?'
+        ]
+      },
+      {
+        id: 'community',
+        order: 4,
+        shortName: '지역사회',
+        name: '지역사회 마을',
+        themeColor: '#9B6EE2',
+        islandBg: 'from-purple-100 to-violet-200',
+        badgeBg: 'bg-purple-600',
+        description: '내가 살아가는 동네와 특별한 장소를 탐색하는 곳',
+        fairyPrompt: '우리 주변에는 어떤 특별한 장소가 있을까요?',
+        fairyPropLabel: '돋보기·지구본 지역사회 요정',
+        questions: [
+          '나에게 기억이 남거나 가 보고 싶은 장소는 어디인가요?',
+          '그 장소와 관련해 떠오르는 이야기나 모습은 무엇인가요?',
+          '그 장소가 나에게 특별한 이유는 무엇인가요?'
+        ]
+      },
+      {
+        id: 'career',
+        order: 5,
+        shortName: '진로',
+        name: '진로 마을',
+        themeColor: '#E25B45',
+        islandBg: 'from-rose-100 to-orange-200',
+        badgeBg: 'bg-rose-600',
+        description: '내가 꿈꾸는 내일과 나만의 나침반을 맞추는 곳',
+        fairyPrompt: '내가 꿈꾸는 미래를 상상해 봐요!',
+        fairyPropLabel: '나비넥타이·나침반 진로 요정',
+        questions: [
+          '내가 관심 있는 일이나 직업은 무엇인가요?',
+          '미래에 나는 어떤 모습일까요?',
+          '내가 바라는 미래를 위해 지금 해 볼 수 있는 작은 일은 무엇인가요?'
+        ]
+      }
+    ];
+
+    // 감정/기분 스티커 (수첩 기록 시 선택 가능, 선택사항)
+    const MOOD_STICKERS = [
+      { id: 'happy', emoji: '😊', label: '뿌듯해요' },
+      { id: 'warm', emoji: '🥰', label: '따뜻해요' },
+      { id: 'curious', emoji: '✨', label: '궁금해요' },
+      { id: 'brave', emoji: '💪', label: '용기나요' },
+      { id: 'calm', emoji: '🌿', label: '차분해요' }
+    ];
+
+    // 초기 상태 생성기
+    function createInitialState() {
+      return {
+        isRegistered: false,
+        nickname: '',
+        birthdate: '',
+        seasonId: 'spring',          // 'spring' | 'summer' | 'autumn' | 'winter'
+        currentScreen: 'onboarding', // 'onboarding' | 'egg_discovery' | 'camper_inside' | 'camper_outside' | 'map' | 'question' | 'journal' | 'complete'
+        currentVillageIndex: 0,      // 현재 캠핑카가 머무는 마을 인덱스 (0~4)
+        activeVillageIndex: 0,       // 질문 화면에서 보고 있는 마을 인덱스 (0~4)
+        activeQuestionIndex: 0,      // 질문 화면에서 보고 있는 질문 인덱스 (0~2)
+        // 마을별 질문 완료 여부: [ [false, false, false], ... ]
+        completedQuestions: VILLAGES.map(() => [false, false, false]),
+        // 마을별 질문 감정 스티커 기록
+        questionStickers: VILLAGES.map(() => ['', '', '']),
+        // 캠핑카 내부 요정 말풍선 표시용 인덱스
+        camperSpeechIndex: 0,
+        // 일지 모달/화면 탭 ('records' | 'dex')
+        journalTab: 'records',
+        // 부화 애니메이션 임시 상태 ('none' | 'step50' | 'step75' | 'hatched')
+        hatchAnimStage: 'none'
+      };
+    }
+
+    // 생년월일로부터 계절 ID 계산 (3~5: 봄, 6~8: 여름, 9~11: 가을, 12~2: 겨울)
+    function getSeasonFromBirthdate(birthdateStr) {
+      if (!birthdateStr) return 'spring';
+      const parts = birthdateStr.split('-');
+      const month = parts.length >= 2 ? parseInt(parts[1], 10) : 3;
+      if (month >= 3 && month <= 5) return 'spring';
+      if (month >= 6 && month <= 8) return 'summer';
+      if (month >= 9 && month <= 11) return 'autumn';
+      return 'winter';
+    }
+
+    // 로컬 스토리지에서 상태 불러오기
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createInitialState();
+        const parsed = JSON.parse(raw);
+        const base = createInitialState();
+        const seasonId = parsed.birthdate ? getSeasonFromBirthdate(parsed.birthdate) : (parsed.seasonId || 'spring');
+        return {
+          ...base,
+          ...parsed,
+          seasonId,
+          hatchAnimStage: 'none',
+          completedQuestions: Array.isArray(parsed.completedQuestions) && parsed.completedQuestions.length === 5
+            ? parsed.completedQuestions
+            : base.completedQuestions,
+          questionStickers: Array.isArray(parsed.questionStickers) && parsed.questionStickers.length === 5
+            ? parsed.questionStickers
+            : base.questionStickers
+        };
+      } catch (e) {
+        console.error('상태 불러오기 오류:', e);
+        return createInitialState();
+      }
+    }
+
+    // 로컬 스토리지에 상태 저장
+    function saveState() {
+      try {
+        const toSave = { ...state, hatchAnimStage: 'none' };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+      } catch (e) {
+        console.error('상태 저장 오류:', e);
+      }
+    }
+
+    let state = loadState();
+
+    // 상태 업데이트 및 화면 재렌더링
+    function setState(updater) {
+      if (typeof updater === 'function') {
+        state = { ...state, ...updater(state) };
+      } else {
+        state = { ...state, ...updater };
+      }
+      saveState();
+      render();
+    }
+
+    /**
+     * ============================================================================
+     * 진행률 및 부화 상태 계산 헬퍼 함수
+     * ============================================================================
+     */
+    function getTotalCompletedCount() {
+      return state.completedQuestions.reduce(
+        (acc, villageArr) => acc + villageArr.filter(Boolean).length,
+        0
+      );
+    }
+
+    function getTotalQuestionsCount() {
+      return VILLAGES.reduce((acc, v) => acc + v.questions.length, 0); // 15
+    }
+
+    function getProgressPercent() {
+      const total = getTotalQuestionsCount();
+      const done = getTotalCompletedCount();
+      return Math.round((done / total) * 100);
+    }
+
+    function isVillageCompleted(vIdx) {
+      return state.completedQuestions[vIdx].every(Boolean);
+    }
+
+    function isAllCompleted() {
+      return state.completedQuestions.every(arr => arr.every(Boolean));
+    }
+
+    function getVillageCompletedCount(vIdx) {
+      return state.completedQuestions[vIdx].filter(Boolean).length;
+    }
+
+    // 나 마을 완료 수(0~3)를 기준으로 현재 부화 단계 반환
+    // 'egg_0' (0/3), 'egg_25' (1/3), 'egg_75' (2/3), 'hatched' (3/3)
+    function getFairyHatchStage() {
+      if (state.hatchAnimStage === 'step50') return 'egg_50';
+      if (state.hatchAnimStage === 'step75') return 'egg_75';
+      const meDone = getVillageCompletedCount(0);
+      if (meDone === 0) return 'egg_0';
+      if (meDone === 1) return 'egg_25';
+      if (meDone === 2) return 'egg_75';
+      return 'hatched';
+    }
+
+    // 부화 진행률 퍼센트 (나 마을 질문 완료 수 기준)
+    function getHatchProgressPercent() {
+      const meDone = getVillageCompletedCount(0);
+      if (meDone === 0) return 0;
+      if (meDone === 1) return 33;
+      if (meDone === 2) return 67;
+      return 100;
+    }
+
+    function isFairyHatched() {
+      return getVillageCompletedCount(0) >= 3;
+    }
+
+    // 특정 마을이 해금(방문 가능)되었는지 여부
+    function isVillageUnlocked(vIdx) {
+      if (vIdx === 0) return true;
+      return isVillageCompleted(vIdx - 1) || vIdx <= state.currentVillageIndex;
+    }
+
+    // 현재 캠핑카 내부에서 보여줄 요정/알 상태 결정
+    function getCurrentCamperFairyInfo() {
+      const season = SEASONS[state.seasonId] || SEASONS.spring;
+      if (!isFairyHatched()) {
+        return {
+          season,
+          hatched: false,
+          stage: getFairyHatchStage(),
+          villageId: 'me',
+          label: `${season.name}의 알 (부화 진행 ${getVillageCompletedCount(0)}/3)`
+        };
+      }
+      const vIdx = state.currentVillageIndex;
+      const village = VILLAGES[vIdx];
+      return {
+        season,
+        hatched: true,
+        stage: 'hatched',
+        villageId: village.id,
+        label: `${season.name} · ${village.name} 모습`
+      };
+    }
+
+    // HTML 이스케이프 처리
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    /**
+     * ============================================================================
+     * 첨부 이미지 원본 스타일 충실 재현 SVG 일러스트 에셋
+     * - 계절별 알(0%, 25%, 50%, 75%) 및 부화 후 계절별·마을별 5종 요정
+     * - 굵은 짙은 갈색 외곽선(#4B433D), 계절별 상징 머리장식, 마을별 소품 완벽 반영
+     * ============================================================================
+     */
+
+    // 계절별 알 이미지 (알 지급 화면용 - 왼쪽의 계절 상징이 그려진 컬러 알)
+    function renderSeasonSymbolEggSVG(seasonId, sizeClass = 'w-32 h-40') {
+      const s = SEASONS[seasonId] || SEASONS.spring;
+      let symbolSVG = '';
+      if (seasonId === 'spring') {
+        // 5잎 분홍 꽃무늬
+        symbolSVG = `
+          <g transform="translate(60, 74)">
+            <circle cx="0" cy="-13" r="8" fill="#F28582" stroke="#4B433D" stroke-width="3"/>
+            <circle cx="12" cy="-4" r="8" fill="#F28582" stroke="#4B433D" stroke-width="3"/>
+            <circle cx="8" cy="11" r="8" fill="#F28582" stroke="#4B433D" stroke-width="3"/>
+            <circle cx="-8" cy="11" r="8" fill="#F28582" stroke="#4B433D" stroke-width="3"/>
+            <circle cx="-12" cy="-4" r="8" fill="#F28582" stroke="#4B433D" stroke-width="3"/>
+            <circle cx="0" cy="0" r="6" fill="#FCE694" stroke="#4B433D" stroke-width="2.5"/>
+          </g>
+        `;
+      } else if (seasonId === 'summer') {
+        // 초록 나뭇잎
+        symbolSVG = `
+          <g transform="translate(60, 74)">
+            <path d="M-18 2 Q-4 -18 18 -6 Q12 16 -12 12 Q-16 8 -18 2 Z" fill="#89C367" stroke="#4B433D" stroke-width="3.2" stroke-linejoin="round"/>
+            <path d="M-22 6 Q-4 2 12 -3" stroke="#4B433D" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M-6 2 L-2 -5 M2 0 L6 6" stroke="#4B433D" stroke-width="2.2" stroke-linecap="round"/>
+          </g>
+        `;
+      } else if (seasonId === 'autumn') {
+        // 노란 은행잎
+        symbolSVG = `
+          <g transform="translate(60, 76)">
+            <path d="M-2 10 L-7 19" stroke="#4B433D" stroke-width="3" stroke-linecap="round"/>
+            <path d="M-18 -2 Q-8 -18 0 -10 Q10 -18 18 -2 Q10 10 -2 10 Q-14 10 -18 -2 Z" fill="#F7C948" stroke="#4B433D" stroke-width="3.2" stroke-linejoin="round"/>
+          </g>
+        `;
+      } else {
+        // 하늘 눈꽃 결정
+        symbolSVG = `
+          <g transform="translate(60, 74)" stroke="#4B433D" stroke-width="3" stroke-linecap="round">
+            <line x1="0" y1="-18" x2="0" y2="18"/>
+            <line x1="-16" y1="-9" x2="16" y2="9"/>
+            <line x1="-16" y1="9" x2="16" y2="-9"/>
+            <circle cx="0" cy="0" r="4" fill="#E1F2FC"/>
+          </g>
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 120 144" class="${sizeClass}" xmlns="http://www.w3.org/2000/svg" aria-label="${s.name}의 알">
+          <ellipse cx="60" cy="130" rx="34" ry="7" fill="#4B433D" opacity="0.14"/>
+          <!-- 알 외형 -->
+          <path d="M60 14 C86 14 100 50 100 84 C100 112 83 128 60 128 C37 128 20 112 20 84 C20 50 34 14 60 14 Z"
+            fill="${s.eggBg}" stroke="#4B433D" stroke-width="4.5"/>
+          <!-- 하이라이트 -->
+          <ellipse cx="42" cy="40" rx="6" ry="12" transform="rotate(-22 42 40)" fill="#FFFFFF" opacity="0.55"/>
+          ${symbolSVG}
+        </svg>
+      `;
+    }
+
+    // 부화 단계별 알 SVG (0%: 온전한 크림 알, 25%: 금 간 알, 50%: 갈라져 계절 빛이 새어나오는 알, 75%: 껍질 속에서 얼굴 내민 아기 요정)
+    function renderHatchingStageSVG(seasonId, stage, sizeClass = 'w-28 h-32') {
+      const s = SEASONS[seasonId] || SEASONS.spring;
+
+      if (stage === 'egg_0') {
+        return `
+          <svg viewBox="0 0 120 140" class="${sizeClass}" xmlns="http://www.w3.org/2000/svg" aria-label="부화 전 알">
+            <ellipse cx="60" cy="126" rx="30" ry="6" fill="#4B433D" opacity="0.14"/>
+            <path d="M60 18 C84 18 96 52 96 82 C96 108 80 122 60 122 C40 122 24 108 24 82 C24 52 36 18 60 18 Z"
+              fill="#FFF8EC" stroke="#4B433D" stroke-width="4.5"/>
+            <ellipse cx="44" cy="42" rx="5" ry="11" transform="rotate(-20 44 42)" fill="#FFFFFF" opacity="0.8"/>
+          </svg>
+        `;
+      }
+
+      if (stage === 'egg_25') {
+        return `
+          <svg viewBox="0 0 120 140" class="${sizeClass}" xmlns="http://www.w3.org/2000/svg" aria-label="금이 가기 시작한 알">
+            <ellipse cx="60" cy="126" rx="30" ry="6" fill="#4B433D" opacity="0.14"/>
+            <path d="M60 18 C84 18 96 52 96 82 C96 108 80 122 60 122 C40 122 24 108 24 82 C24 52 36 18 60 18 Z"
+              fill="#FFF8EC" stroke="#4B433D" stroke-width="4.5"/>
+            <!-- 지그재그 금 -->
+            <path d="M30 74 L42 66 L52 76 L62 66 L72 76 L82 66 L91 74"
+              fill="none" stroke="#4B433D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        `;
+      }
+
+      if (stage === 'egg_50') {
+        return `
+          <svg viewBox="0 0 120 140" class="${sizeClass}" xmlns="http://www.w3.org/2000/svg" aria-label="껍질이 갈라지는 알">
+            <ellipse cx="60" cy="126" rx="30" ry="6" fill="#4B433D" opacity="0.14"/>
+            <!-- 안쪽 계절 빛 -->
+            <path d="M27 72 L93 72 L91 88 L29 88 Z" fill="${s.accentFill}"/>
+            <!-- 위쪽 껍질 -->
+            <path d="M60 15 C82 15 94 44 95 70 L82 62 L72 72 L62 62 L52 72 L42 62 L26 70 C27 44 38 15 60 15 Z"
+              fill="#FFF8EC" stroke="#4B433D" stroke-width="4.2" stroke-linejoin="round"/>
+            <!-- 아래쪽 껍질 -->
+            <path d="M26 80 L42 72 L52 82 L62 72 L72 82 L82 72 L95 80 C95 107 80 123 60 123 C40 123 25 107 26 80 Z"
+              fill="#FFF8EC" stroke="#4B433D" stroke-width="4.2" stroke-linejoin="round"/>
+          </svg>
+        `;
+      }
+
+      // 'egg_75': 위에는 깨진 껍질 모자, 아래는 아기 팔다리와 얼굴을 내민 모습 (첨부 이미지 75% 단계 재현)
+      return `
+        <svg viewBox="0 0 120 144" class="${sizeClass}" xmlns="http://www.w3.org/2000/svg" aria-label="껍질 속에서 얼굴을 내민 요정">
+          <ellipse cx="60" cy="132" rx="30" ry="6" fill="#4B433D" opacity="0.14"/>
+          <!-- 아기 팔 -->
+          <path d="M28 84 Q14 82 18 92 Q22 98 31 94" fill="${s.bodyFill}" stroke="#4B433D" stroke-width="4" stroke-linecap="round"/>
+          <path d="M92 84 Q106 82 102 92 Q98 98 89 94" fill="${s.bodyFill}" stroke="#4B433D" stroke-width="4" stroke-linecap="round"/>
+          <!-- 아기 다리 -->
+          <path d="M44 114 L42 128 Q47 131 52 127 L54 116" fill="${s.bodyFill}" stroke="#4B433D" stroke-width="4" stroke-linecap="round"/>
+          <path d="M76 114 L78 128 Q73 131 68 127 L66 116" fill="${s.bodyFill}" stroke="#4B433D" stroke-width="4" stroke-linecap="round"/>
+
+          <!-- 요정 얼굴 몸통 -->
+          <ellipse cx="60" cy="76" rx="32" ry="30" fill="${s.bodyFill}" stroke="#4B433D" stroke-width="4.2"/>
+          <!-- 볼터치 -->
+          <ellipse cx="42" cy="76" rx="7" ry="5" fill="${s.cheekFill}"/>
+          <ellipse cx="78" cy="76" rx="7" ry="5" fill="${s.cheekFill}"/>
+          <!-- 웃는 눈과 입 -->
+          <path d="M44 68 Q48 63 52 68" fill="none" stroke="#4B433D" stroke-width="3" stroke-linecap="round"/>
+          <path d="M68 68 Q72 63 76 68" fill="none" stroke="#4B433D" stroke-width="3" stroke-linecap="round"/>
+          <path d="M56 75 Q60 80 64 75" fill="none" stroke="#4B433D" stroke-width="3" stroke-linecap="round"/>
+
+          <!-- 머리 위 껍질 조각 -->
+          <path d="M40 50 C42 28 50 18 60 18 C70 18 78 28 80 50 L72 44 L65 51 L60 44 L55 51 L48 44 Z"
+            fill="#FFF8EC" stroke="#4B433D" stroke-width="4" stroke-linejoin="round"/>
+
+          <!-- 아래쪽 깨진 알껍질 바지 -->
+          <path d="M27 84 L38 78 L46 86 L54 78 L60 85 L66 78 L74 86 L82 78 L93 84 C93 107 79 120 60 120 C41 120 27 107 27 84 Z"
+            fill="#FFF8EC" stroke="#4B433D" stroke-width="4.2" stroke-linejoin="round"/>
+        </svg>
+      `;
+    }
+
+    // 완전 부화한 계절별·마을별 요정 SVG (첨부 이미지 1의 4계절 x 5마을 총 20종 일러스트 충실 반영)
+    function renderFairySVG(seasonId, villageId = 'me', sizeClass = 'w-28 h-28', extraClass = '') {
+      const s = SEASONS[seasonId] || SEASONS.spring;
+
+      // 계절별 머리 장식 (봄: 양쪽 분홍 꽃 2송이, 여름: 초록 나뭇잎 모자, 가을: 노란 은행잎 모자, 겨울: 왼쪽 위 눈꽃 결정)
+      let headAccessory = '';
+      if (seasonId === 'spring') {
+        headAccessory = `
+          <!-- 왼쪽 꽃 -->
+          <g transform="translate(42, 34)">
+            <circle cx="0" cy="-6" r="4.5" fill="#F49894" stroke="#4B433D" stroke-width="2.5"/>
+            <circle cx="6" cy="-2" r="4.5" fill="#F49894" stroke="#4B433D" stroke-width="2.5"/>
+            <circle cx="4" cy="5" r="4.5" fill="#F49894" stroke="#4B433D" stroke-width="2.5"/>
+            <circle cx="-4" cy="5" r="4.5" fill="#F49894" stroke="#4B433D" stroke-width="2.5"/>
+            <circle cx="-6" cy="-2" r="4.5" fill="#F49894" stroke="#4B433D" stroke-width="2.5"/>
+            <circle cx="0" cy="0" r="3" fill="#FCE694"/>
+          </g>
+          <!-- 오른쪽 꽃 -->
+          <g transform="translate(78, 34)">
+            <circle cx="0" cy="-6" r="4.5" fill="#F49894" stroke="#4B433D" stroke-width="2.5"/>
+            <circle cx="6" cy="-2" r="4.5" fill="#F49894" stroke="#4B433D" stroke-width="2.5"/>
+            <circle cx="4" cy="5" r="4.5" fill="#F49894" stroke="#4B433D" stroke-width="2.5"/>
+            <circle cx="-4" cy="5" r="4.5" fill="#F49894" stroke="#4B433D" stroke-width="2.5"/>
+            <circle cx="-6" cy="-2" r="4.5" fill="#F49894" stroke="#4B433D" stroke-width="2.5"/>
+            <circle cx="0" cy="0" r="3" fill="#FCE694"/>
+          </g>
+        `;
+      } else if (seasonId === 'summer') {
+        headAccessory = `
+          <g transform="translate(60, 32)">
+            <path d="M-24 2 Q-4 -16 24 -2 Q12 12 -18 8 Z" fill="#9BD178" stroke="#4B433D" stroke-width="3.2" stroke-linejoin="round"/>
+            <path d="M-28 4 Q-2 0 18 -1" stroke="#4B433D" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+        `;
+      } else if (seasonId === 'autumn') {
+        headAccessory = `
+          <g transform="translate(60, 33)">
+            <path d="M0 -14 L0 -8" stroke="#4B433D" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M-24 6 Q-14 -10 0 -8 Q14 -10 24 6 Q10 12 0 8 Q-10 12 -24 6 Z" fill="#F7C948" stroke="#4B433D" stroke-width="3.2" stroke-linejoin="round"/>
+          </g>
+        `;
+      } else {
+        headAccessory = `
+          <g transform="translate(42, 34)" stroke="#4B433D" stroke-width="2.8" stroke-linecap="round">
+            <line x1="0" y1="-9" x2="0" y2="9"/>
+            <line x1="-8" y1="-4.5" x2="8" y2="4.5"/>
+            <line x1="-8" y1="4.5" x2="8" y2="-4.5"/>
+            <circle cx="0" cy="0" r="3" fill="#9ECDF0"/>
+          </g>
+        `;
+      }
+
+      // 마을별 소품 및 표정 디테일 (첨부 이미지 1 그대로 매핑)
+      let villageProps = '';
+      let faceDetail = `
+        <circle cx="49" cy="56" r="2.6" fill="#4B433D"/>
+        <circle cx="71" cy="56" r="2.6" fill="#4B433D"/>
+        <path d="M56 61 Q60 66 64 61" fill="none" stroke="#4B433D" stroke-width="2.8" stroke-linecap="round"/>
+      `;
+
+      if (villageId === 'family') {
+        // 가족 마을: 오른쪽 손에 빨간 풍선
+        villageProps = `
+          <path d="M90 76 Q104 72 103 58 Q102 48 106 42" fill="none" stroke="#4B433D" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M106 42 L102 47 L110 47 Z" fill="#E24B3B" stroke="#4B433D" stroke-width="2"/>
+          <ellipse cx="106" cy="24" rx="15" ry="19" fill="#E84C3D" stroke="#4B433D" stroke-width="3.5"/>
+          <ellipse cx="101" cy="17" rx="3" ry="6" transform="rotate(-20 101 17)" fill="#FFFFFF" opacity="0.6"/>
+        `;
+      } else if (villageId === 'friends') {
+        // 친구/학교 마을: 동그란 안경 + 왼손 연필 + 오른손 파란 책
+        faceDetail += `
+          <circle cx="49" cy="56" r="7.5" fill="none" stroke="#4B433D" stroke-width="2.6"/>
+          <circle cx="71" cy="56" r="7.5" fill="none" stroke="#4B433D" stroke-width="2.6"/>
+          <line x1="56.5" y1="56" x2="63.5" y2="56" stroke="#4B433D" stroke-width="2.6"/>
+        `;
+        villageProps = `
+          <!-- 왼손 노란 연필 -->
+          <g transform="translate(23, 74) rotate(-28)">
+            <rect x="-3" y="-14" width="6" height="22" rx="2" fill="#F7C948" stroke="#4B433D" stroke-width="2.5"/>
+            <polygon points="-3,-14 3,-14 0,-21" fill="#F5DFC2" stroke="#4B433D" stroke-width="2"/>
+          </g>
+          <!-- 오른손 파란 책 -->
+          <g transform="translate(95, 76)">
+            <rect x="-8" y="-11" width="16" height="22" rx="3" fill="#63A4E8" stroke="#4B433D" stroke-width="2.8"/>
+            <line x1="-3" y1="-10" x2="-3" y2="10" stroke="#4B433D" stroke-width="2"/>
+          </g>
+        `;
+      } else if (villageId === 'community') {
+        // 지역사회 마을: 왼손 돋보기 + 오른손 지구본
+        villageProps = `
+          <!-- 왼손 돋보기 -->
+          <g transform="translate(22, 74) rotate(-35)">
+            <rect x="-2" y="4" width="4" height="12" rx="2" fill="#7D756D" stroke="#4B433D" stroke-width="2.2"/>
+            <circle cx="0" cy="-3" r="7" fill="#DDF2FF" stroke="#4B433D" stroke-width="2.8"/>
+          </g>
+          <!-- 오른손 지구본 -->
+          <g transform="translate(96, 80)">
+            <circle cx="0" cy="0" r="13" fill="#5CA8E6" stroke="#4B433D" stroke-width="3"/>
+            <path d="M-7 -6 Q-2 -8 2 -3 Q5 1 -1 5 Q-8 4 -7 -6 Z" fill="#7AC466"/>
+            <path d="M4 -8 Q10 -4 8 4 Q4 6 3 0 Z" fill="#7AC466"/>
+          </g>
+        `;
+      } else if (villageId === 'career') {
+        // 진로 마을: 가슴에 보라색 나비넥타이 + 왼손 나침반
+        villageProps = `
+          <!-- 보라색 나비넥타이 -->
+          <g transform="translate(60, 74)">
+            <polygon points="-9,-5 0,0 -9,5" fill="#B68CE2" stroke="#4B433D" stroke-width="2.3" stroke-linejoin="round"/>
+            <polygon points="9,-5 0,0 9,5" fill="#B68CE2" stroke="#4B433D" stroke-width="2.3" stroke-linejoin="round"/>
+            <circle cx="0" cy="0" r="2.5" fill="#4B433D"/>
+          </g>
+          <!-- 왼손 나침반 -->
+          <g transform="translate(24, 78)">
+            <circle cx="0" cy="0" r="10" fill="#FCF9F0" stroke="#4B433D" stroke-width="2.8"/>
+            <polygon points="0,-6 2.5,0 -2.5,0" fill="#E84C3D"/>
+            <polygon points="0,6 2.5,0 -2.5,0" fill="#5CA8E6"/>
+          </g>
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 128 124" class="${sizeClass} ${extraClass}" xmlns="http://www.w3.org/2000/svg" aria-label="${s.name}">
+          <!-- 바닥 그림자 -->
+          <ellipse cx="60" cy="112" rx="24" ry="5" fill="#4B433D" opacity="0.14"/>
+
+          <!-- 통통한 2등신 클레이/손그림 요정 몸통 + 팔 + 다리 일체형 -->
+          <path d="
+            M 60 30
+            C 80 30, 91 42, 90 58
+            C 90 64, 88 68, 86 71
+            C 94 72, 100 76, 97 82
+            C 95 86, 89 85, 84 82
+            C 84 90, 81 96, 76 99
+            L 78 109
+            C 78 112, 71 113, 69 109
+            L 67 102
+            C 62 103, 58 103, 53 102
+            L 51 109
+            C 49 113, 42 112, 42 109
+            L 44 99
+            C 39 96, 36 90, 36 82
+            C 31 85, 25 86, 23 82
+            C 20 76, 26 72, 34 71
+            C 32 68, 30 64, 30 58
+            C 29 42, 40 30, 60 30 Z"
+            fill="${s.bodyFill}" stroke="#4B433D" stroke-width="4" stroke-linejoin="round"/>
+
+          <!-- 양 볼터치 -->
+          <ellipse cx="42" cy="63" rx="6.5" ry="4.5" fill="${s.cheekFill}"/>
+          <ellipse cx="78" cy="63" rx="6.5" ry="4.5" fill="${s.cheekFill}"/>
+
+          <!-- 눈, 입 (+ 안경) -->
+          ${faceDetail}
+
+          <!-- 계절별 머리 장식 -->
+          ${headAccessory}
+
+          <!-- 마을별 소품 -->
+          ${villageProps}
+        </svg>
+      `;
+    }
+
+    // 현재 상태에 맞는 요정 또는 부화 중인 알 렌더링 통합 헬퍼
+    function renderCurrentCompanionSVG(villageIdOverride = null, sizeClass = 'w-28 h-28', extraClass = '') {
+      const seasonId = state.seasonId;
+      if (!isFairyHatched()) {
+        const stage = getFairyHatchStage();
+        return renderHatchingStageSVG(seasonId, stage, sizeClass);
+      }
+      const targetVillageId = villageIdOverride || VILLAGES[state.currentVillageIndex].id;
+      return renderFairySVG(seasonId, targetVillageId, sizeClass, extraClass);
+    }
+
+    /**
+     * ============================================================================
+     * 기존 3D 클레이풍 캠핑카 / 배경 / 마을 섬 SVG 일러스트 컴포넌트
+     * ============================================================================
+     */
+    function renderCampervanSVG(className = 'w-64 h-44') {
+      return `
+        <svg viewBox="0 0 320 220" class="${className}" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="노란색 캠핑카">
+          <defs>
+            <linearGradient id="camperBody" x1="40" y1="30" x2="260" y2="180" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FCE078"/>
+              <stop offset="55%" stop-color="#F6C544"/>
+              <stop offset="100%" stop-color="#E2A422"/>
+            </linearGradient>
+            <linearGradient id="windowGlass" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#D7EEFF"/>
+              <stop offset="100%" stop-color="#9AC7EC"/>
+            </linearGradient>
+            <filter id="clayShadow" x="-10%" y="-10%" width="125%" height="130%">
+              <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#5B4A2E" flood-opacity="0.22"/>
+            </filter>
+          </defs>
+          <ellipse cx="162" cy="195" rx="126" ry="14" fill="#6F8C58" opacity="0.35"/>
+          <g filter="url(#clayShadow)">
+            <path d="M44 64C44 43 58 30 80 30H226C247 30 260 42 260 60C260 72 251 80 238 80H222V94H266C282 94 292 104 292 120V162C292 173 283 180 272 180H56C44 180 36 171 36 158V78C36 69 39 64 44 64Z" fill="url(#camperBody)" stroke="#D99B1E" stroke-width="3"/>
+            <path d="M62 40H236" stroke="#FFF4BD" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+            <rect x="64" y="45" width="76" height="22" rx="11" fill="url(#windowGlass)" stroke="#6B5E4F" stroke-width="3.5"/>
+            <rect x="176" y="45" width="54" height="22" rx="11" fill="url(#windowGlass)" stroke="#6B5E4F" stroke-width="3.5"/>
+            <rect x="54" y="94" width="44" height="42" rx="11" fill="url(#windowGlass)" stroke="#6B5E4F" stroke-width="3.5"/>
+            <path d="M62 103L74 115" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+            <rect x="110" y="88" width="46" height="86" rx="12" fill="#FBF8F1" stroke="#6B5E4F" stroke-width="3.5"/>
+            <rect x="120" y="98" width="26" height="28" rx="7" fill="url(#windowGlass)" stroke="#6B5E4F" stroke-width="3"/>
+            <rect x="119" y="136" width="14" height="6" rx="3" fill="#6B5E4F"/>
+            <rect x="167" y="94" width="18" height="42" rx="8" fill="url(#windowGlass)" stroke="#6B5E4F" stroke-width="3.5"/>
+            <path d="M198 94H242C250 94 256 99 258 107L262 126C263 132 259 136 253 136H198C194 136 192 133 192 129V100C192 96 194 94 198 94Z" fill="url(#windowGlass)" stroke="#6B5E4F" stroke-width="3.5"/>
+            <path d="M204 103L218 117" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+            <rect x="33" y="138" width="10" height="18" rx="5" fill="#E25B45" stroke="#6B5E4F" stroke-width="2.5"/>
+            <rect x="283" y="136" width="12" height="18" rx="6" fill="#FFF6C7" stroke="#6B5E4F" stroke-width="2.5"/>
+            <rect x="30" y="164" width="22" height="12" rx="6" fill="#7D7267"/>
+            <rect x="274" y="164" width="24" height="12" rx="6" fill="#7D7267"/>
+            <circle cx="84" cy="178" r="24" fill="#46423E"/>
+            <circle cx="84" cy="178" r="12" fill="#D5CFC7"/>
+            <circle cx="84" cy="178" r="5" fill="#7D7267"/>
+            <circle cx="236" cy="178" r="24" fill="#46423E"/>
+            <circle cx="236" cy="178" r="12" fill="#D5CFC7"/>
+            <circle cx="236" cy="178" r="5" fill="#7D7267"/>
+          </g>
+        </svg>
+      `;
+    }
+
+    function renderOutsideScenerySVG() {
+      return `
+        <svg viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#9AD5F5"/>
+              <stop offset="100%" stop-color="#D4EFFC"/>
+            </linearGradient>
+            <linearGradient id="hillGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#A8CE6E"/>
+              <stop offset="100%" stop-color="#8BB552"/>
+            </linearGradient>
+            <linearGradient id="mountainGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#87B866"/>
+              <stop offset="100%" stop-color="#6A9C4B"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="420" fill="url(#skyGrad)"/>
+          <circle cx="385" cy="82" r="28" fill="#F8C63D"/>
+          <g fill="#FCFBF7">
+            <circle cx="195" cy="95" r="28"/><circle cx="228" cy="88" r="34"/><circle cx="262" cy="96" r="26"/><rect x="188" y="94" width="82" height="28" rx="14"/>
+          </g>
+          <g fill="#FCFBF7">
+            <circle cx="405" cy="108" r="32"/><circle cx="445" cy="98" r="40"/><circle cx="486" cy="108" r="30"/><rect x="396" y="106" width="98" height="32" rx="16"/>
+          </g>
+          <path d="M-40 310 L55 135 Q72 108 90 135 L195 310 Z" fill="url(#mountainGrad)"/>
+          <path d="M36 170 L55 135 Q72 108 90 135 L110 172 Q94 182 82 170 Q70 183 56 170 Q45 180 36 170 Z" fill="#FCFBF7"/>
+          <path d="M95 320 L235 88 Q258 52 282 88 L430 320 Z" fill="url(#mountainGrad)"/>
+          <path d="M196 152 L235 88 Q258 52 282 88 L322 152 Q302 168 282 150 Q258 172 236 150 Q215 168 196 152 Z" fill="#FCFBF7"/>
+          <path d="M475 320 L615 95 Q638 60 662 95 L810 320 Z" fill="url(#mountainGrad)"/>
+          <path d="M578 156 L615 95 Q638 60 662 95 L700 156 Q680 172 660 154 Q638 175 616 154 Q596 172 578 156 Z" fill="#FCFBF7"/>
+          <path d="M0 285 Q400 265 800 285 L800 420 L0 420 Z" fill="url(#hillGrad)"/>
+        </svg>
+      `;
+    }
+
+    function renderVillageIslandSVG(villageId, sizeClass = 'w-24 h-24') {
+      switch (villageId) {
+        case 'me':
+          return `
+            <svg viewBox="0 0 120 120" class="${sizeClass}" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="60" cy="96" rx="46" ry="15" fill="#5D9E49"/>
+              <ellipse cx="60" cy="91" rx="46" ry="14" fill="#84C668"/>
+              <path d="M26 90 L52 46 Q60 34 68 46 L94 90 Z" fill="#77B35E"/>
+              <path d="M41 64 L52 46 Q60 34 68 46 L79 64 Q71 70 65 63 Q60 71 54 63 Q48 70 41 64 Z" fill="#FCFBF7"/>
+              <rect x="58" y="18" width="4.5" height="24" rx="2" fill="#7D5838"/>
+              <path d="M62 19 L86 26 L62 34 Z" fill="#E25B45"/>
+            </svg>
+          `;
+        case 'family':
+          return `
+            <svg viewBox="0 0 120 120" class="${sizeClass}" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="60" cy="96" rx="46" ry="15" fill="#C99622"/>
+              <ellipse cx="60" cy="91" rx="46" ry="14" fill="#F2C344"/>
+              <rect x="73" y="34" width="9" height="18" rx="3" fill="#E5DEC9"/>
+              <rect x="36" y="54" width="48" height="34" rx="7" fill="#FCF9F0"/>
+              <path d="M28 57 L56 32 Q60 28 64 32 L92 57 Q95 61 90 63 L30 63 Q25 61 28 57 Z" fill="#DF5641"/>
+              <rect x="54" y="68" width="12" height="20" rx="4" fill="#9E734A"/>
+              <rect x="41" y="65" width="9" height="9" rx="2.5" fill="#89C4EB"/>
+              <rect x="70" y="65" width="9" height="9" rx="2.5" fill="#89C4EB"/>
+              <circle cx="29" cy="83" r="10" fill="#67A952"/>
+              <circle cx="91" cy="83" r="10" fill="#67A952"/>
+            </svg>
+          `;
+        case 'friends':
+          return `
+            <svg viewBox="0 0 120 120" class="${sizeClass}" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="60" cy="96" rx="46" ry="15" fill="#4676C2"/>
+              <ellipse cx="60" cy="91" rx="46" ry="14" fill="#6AA0F0"/>
+              <rect x="30" y="54" width="60" height="34" rx="6" fill="#F7F4EB"/>
+              <rect x="27" y="49" width="66" height="7" rx="3.5" fill="#6C737E"/>
+              <path d="M44 50 L60 32 L76 50 Z" fill="#6C737E"/>
+              <circle cx="60" cy="48" r="8" fill="#FFFFFF" stroke="#59606B" stroke-width="2.5"/>
+              <path d="M60 44 V48 L63 50" stroke="#59606B" stroke-width="2" stroke-linecap="round"/>
+              <rect x="53" y="68" width="14" height="20" rx="3" fill="#5A95E5"/>
+              <rect x="35" y="62" width="12" height="10" rx="2" fill="#90C7F2"/>
+              <rect x="73" y="62" width="12" height="10" rx="2" fill="#90C7F2"/>
+              <rect x="22" y="74" width="4" height="14" rx="2" fill="#7D5838"/>
+              <circle cx="24" cy="67" r="11" fill="#64A84E"/>
+              <circle cx="93" cy="82" r="9" fill="#64A84E"/>
+            </svg>
+          `;
+        case 'community':
+          return `
+            <svg viewBox="0 0 120 120" class="${sizeClass}" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="60" cy="96" rx="46" ry="15" fill="#8256B8"/>
+              <ellipse cx="60" cy="91" rx="46" ry="14" fill="#AD82E3"/>
+              <rect x="30" y="34" width="26" height="52" rx="5" fill="#88C4BE"/>
+              <rect x="62" y="26" width="28" height="60" rx="5" fill="#98BCE3"/>
+              <g fill="#587FA6">
+                <rect x="68" y="34" width="5" height="5" rx="1"/>
+                <rect x="78" y="34" width="5" height="5" rx="1"/>
+                <rect x="68" y="44" width="5" height="5" rx="1"/>
+                <rect x="78" y="44" width="5" height="5" rx="1"/>
+              </g>
+              <rect x="38" y="60" width="44" height="28" rx="4" fill="#F2EAD9"/>
+              <path d="M34 60 L60 44 L86 60 Z" fill="#D9CEB8"/>
+              <rect x="44" y="63" width="4" height="22" rx="2" fill="#9E9380"/>
+              <rect x="53" y="63" width="4" height="22" rx="2" fill="#9E9380"/>
+              <rect x="63" y="63" width="4" height="22" rx="2" fill="#9E9380"/>
+              <rect x="72" y="63" width="4" height="22" rx="2" fill="#9E9380"/>
+            </svg>
+          `;
+        case 'career':
+          return `
+            <svg viewBox="0 0 120 120" class="${sizeClass}" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="60" cy="96" rx="46" ry="15" fill="#B53D2B"/>
+              <ellipse cx="60" cy="91" rx="46" ry="14" fill="#E35F4B"/>
+              <path d="M56 36 Q70 32 76 38 Q84 32 96 36 L94 64 Q82 60 76 65 Q68 60 54 64 Z" fill="#FCF9F0" stroke="#7599C4" stroke-width="2.5"/>
+              <circle cx="30" cy="60" r="10" fill="#FFFFFF"/>
+              <circle cx="41" cy="58" r="10" fill="#FFFFFF"/>
+              <rect x="27" y="64" width="17" height="14" rx="4" fill="#F4F1EA"/>
+              <circle cx="56" cy="70" r="18" fill="#76A85E" stroke="#537D40" stroke-width="3"/>
+              <circle cx="56" cy="70" r="12" fill="#FCF8EC"/>
+              <polygon points="56,60 60,70 52,70" fill="#E25B45"/>
+              <polygon points="56,80 60,70 52,70" fill="#4C86D6"/>
+              <rect x="72" y="62" width="24" height="16" rx="3" fill="#5D6470"/>
+              <rect x="75" y="65" width="18" height="10" rx="1.5" fill="#9EC9F5"/>
+              <path d="M68 78 H98 L102 85 H64 Z" fill="#7D8594"/>
+            </svg>
+          `;
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 화면 1: 시작 화면 및 인적사항 입력 (Onboarding Screen)
+     * ============================================================================
+     */
+    function renderOnboardingScreen() {
+      return `
+        <div class="relative flex-1 flex flex-col items-center justify-center p-4 sm:p-6 overflow-hidden">
+          <div class="fixed inset-0 z-0 pointer-events-none">
+            ${renderOutsideScenerySVG()}
+          </div>
+
+          <div class="relative z-10 w-full max-w-lg clay-card p-6 sm:p-9 border-4 border-white/80">
+            <div class="flex flex-col items-center text-center mb-5">
+              <div class="clay-badge-red px-5 py-1.5 text-white font-display text-base sm:text-lg mb-3">
+                정체성 요정과 함께 떠나는 캠핑카 여행
+              </div>
+              <h1 class="font-display text-4xl sm:text-5xl text-amber-950 tracking-tight">
+                My Trip <span class="text-amber-600 text-2xl sm:text-3xl block sm:inline mt-1 sm:mt-0">(마이트립)</span>
+              </h1>
+              <p class="text-stone-600 text-sm sm:text-base mt-2 font-medium">
+                노란 캠핑카를 타고 5개의 마을을 여행하며<br class="sm:hidden" /> 나만의 정체성 요정과 이야기를 발견해 보세요!
+              </p>
+            </div>
+
+            <div class="flex justify-center my-2 animate-float">
+              ${renderCampervanSVG('w-52 h-36 sm:w-60 sm:h-40')}
+            </div>
+
+            <form id="onboarding-form" class="space-y-4 mt-4" novalidate>
+              <div>
+                <label for="input-nickname" class="block font-display text-lg text-amber-950 mb-1.5">
+                  여행자 닉네임
+                </label>
+                <input
+                  id="input-nickname"
+                  type="text"
+                  maxlength="15"
+                  placeholder="예: 반짝이는별, 민수"
+                  value="${escapeHtml(state.nickname)}"
+                  class="w-full px-4 py-3.5 rounded-2xl bg-amber-50/70 border-2 border-amber-200 focus:border-amber-500 focus:bg-white focus:outline-none text-stone-800 font-bold text-base sm:text-lg transition"
+                  required
+                />
+              </div>
+
+              <div>
+                <label for="input-birthdate" class="block font-display text-lg text-amber-950 mb-1.5">
+                  생년월일 <span class="text-xs font-normal text-stone-500">(태어난 계절에 맞는 요정이 배정돼요)</span>
+                </label>
+                <input
+                  id="input-birthdate"
+                  type="date"
+                  value="${escapeHtml(state.birthdate)}"
+                  max="2026-12-31"
+                  min="1990-01-01"
+                  class="w-full px-4 py-3.5 rounded-2xl bg-amber-50/70 border-2 border-amber-200 focus:border-amber-500 focus:bg-white focus:outline-none text-stone-800 font-bold text-base sm:text-lg transition"
+                  required
+                />
+              </div>
+
+              <p id="onboarding-error" class="hidden text-rose-600 text-sm font-bold text-center bg-rose-50 py-2 px-3 rounded-xl border border-rose-200"></p>
+
+              <button
+                type="submit"
+                class="w-full clay-btn-yellow py-4 rounded-2xl font-display text-2xl text-amber-950 mt-2 flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <span>🥚 내 정체성 요정 만나기</span>
+              </button>
+            </form>
+
+            <p class="text-center text-xs text-stone-500 mt-4">
+              * 입력한 정보는 외부로 전송되지 않고 이 기기에만 안전하게 보관됩니다.
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * ============================================================================
+     * 화면 1-2: 정체성 요정 알 지급 화면 (Egg Discovery Screen)
+     * ============================================================================
+     */
+    function renderEggDiscoveryScreen() {
+      const season = SEASONS[state.seasonId] || SEASONS.spring;
+      return `
+        <div class="relative flex-1 flex flex-col items-center justify-center p-4 sm:p-6 overflow-hidden">
+          <div class="fixed inset-0 z-0 pointer-events-none">
+            ${renderOutsideScenerySVG()}
+          </div>
+
+          <div class="relative z-10 w-full max-w-lg clay-card p-6 sm:p-10 border-4 border-white text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border-2 font-display text-sm sm:text-base mb-4 ${season.badgeClass}">
+              <span>✨ ${escapeHtml(state.nickname)}님의 계절: ${season.name}</span>
+            </div>
+
+            <h1 class="font-display text-2xl sm:text-4xl text-amber-950 leading-snug mb-2">
+              나만의 정체성 요정 알을 발견했어요!
+            </h1>
+
+            <!-- 계절별 알 이미지 (부유 + 흔들림 효과) -->
+            <div class="relative my-5 flex flex-col items-center justify-center">
+              <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-full bg-amber-50/90 border-4 border-amber-200/80 flex items-center justify-center shadow-inner animate-fairy">
+                ${renderSeasonSymbolEggSVG(state.seasonId, 'w-32 h-40 sm:w-36 sm:h-44')}
+              </div>
+              <span class="mt-3 px-3.5 py-1 rounded-full bg-white border border-stone-200 text-xs sm:text-sm font-bold text-stone-600 shadow-xs">
+                ${season.symbolName} 무늬 알
+              </span>
+            </div>
+
+            <div class="bg-amber-50/90 rounded-2xl p-4 sm:p-5 border-2 border-amber-200 mb-6">
+              <p class="font-display text-lg sm:text-xl text-amber-950 leading-relaxed">
+                이 알에는 어떤 요정이 숨어 있을까요?<br />
+                <span class="text-emerald-700">나 마을</span>을 여행하며 요정을 만나 보세요!
+              </p>
+              <p class="text-xs sm:text-sm text-stone-600 mt-2">
+                ${season.greeting}
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onclick="startJourneyFromEgg()"
+              class="w-full clay-btn-yellow py-4 rounded-2xl font-display text-2xl text-amber-950 flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>🚐 여행 시작하기</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * ============================================================================
+     * 공통 상단 HUD 헤더
+     * ============================================================================
+     */
+    function renderTopHUD(badgeTitle = '캠핑카 메인') {
+      const percent = getProgressPercent();
+      const doneCount = getTotalCompletedCount();
+      const totalCount = getTotalQuestionsCount();
+      const currentVillage = VILLAGES[state.currentVillageIndex];
+      const season = SEASONS[state.seasonId] || SEASONS.spring;
+
+      return `
+        <header class="relative z-30 w-full max-w-5xl mx-auto px-3 sm:px-6 pt-3 sm:pt-5">
+          <div class="bg-white/90 backdrop-blur-md rounded-3xl px-4 py-3 sm:px-6 sm:py-3.5 shadow-md border-2 border-amber-100 flex flex-wrap items-center justify-between gap-3">
+            <!-- 좌측: 현재 화면 배지 + 닉네임 인사 + 요정 배지 -->
+            <div class="flex items-center gap-2.5 sm:gap-3">
+              <span class="clay-badge-red px-3.5 py-1.5 text-white font-display text-sm sm:text-base shrink-0">
+                ${escapeHtml(badgeTitle)}
+              </span>
+              <div class="leading-tight">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <p class="font-display text-base sm:text-lg text-amber-950">
+                    <span class="text-amber-600">${escapeHtml(state.nickname)}</span>님의 여행
+                  </p>
+                  <button
+                    type="button"
+                    onclick="openFairyPopupModal()"
+                    class="px-2 py-0.5 rounded-full text-xs font-bold border ${season.badgeClass} hover:brightness-95 transition cursor-pointer"
+                    title="나의 정체성 요정 상태 보기"
+                  >
+                    ${season.name}
+                  </button>
+                </div>
+                <p class="text-xs text-stone-500 hidden sm:block">
+                  현재 위치: <strong class="text-stone-700">${currentVillage.name}</strong> (${doneCount}/${totalCount} 완료)
+                </p>
+              </div>
+            </div>
+
+            <!-- 중앙/우측: 여행 진행률 바 & 초기화 버튼 -->
+            <div class="flex items-center gap-2.5 sm:gap-4 ml-auto">
+              <div class="flex items-center gap-2 bg-amber-50 px-3 py-1.5 rounded-2xl border border-amber-200">
+                <span class="text-xs font-bold text-amber-900 hidden md:inline">여행 진행률</span>
+                <div class="w-16 sm:w-24 h-2.5 bg-amber-200/70 rounded-full overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-amber-400 to-emerald-500 rounded-full transition-all duration-500" style="width: ${percent}%"></div>
+                </div>
+                <span class="font-display text-sm sm:text-base text-amber-800">${percent}%</span>
+              </div>
+
+              <button
+                type="button"
+                onclick="confirmResetApp()"
+                title="모든 기록을 지우고 처음부터 다시 시작합니다"
+                class="px-3 py-2 rounded-2xl bg-stone-100 hover:bg-rose-100 text-stone-600 hover:text-rose-700 border border-stone-200 hover:border-rose-300 text-xs sm:text-sm font-bold transition flex items-center gap-1 cursor-pointer shrink-0"
+              >
+                <span>🔄</span>
+                <span class="hidden sm:inline">처음부터 다시 시작하기</span>
+                <span class="sm:hidden">초기화</span>
+              </button>
+            </div>
+          </div>
+        </header>
+      `;
+    }
+
+    /**
+     * ============================================================================
+     * 화면 2: 캠핑카 메인 화면 (내부/외부 전환 + 캠핑카 내부 요정 배치 & 팝업)
+     * ============================================================================
+     */
+    function renderCamperMainScreen() {
+      const isOutside = state.currentScreen === 'camper_outside';
+      const currentVillage = VILLAGES[state.currentVillageIndex];
+      const vDone = getVillageCompletedCount(state.currentVillageIndex);
+      const allDone = isAllCompleted();
+
+      return `
+        <div class="relative flex-1 flex flex-col justify-between min-h-screen overflow-hidden bg-[#D9C7AE]">
+          ${renderTopHUD(isOutside ? '캠핑카 외부' : '차량 내부')}
+
+          <!-- 맞춤형 환영 말풍선 -->
+          <div class="relative z-20 max-w-3xl mx-auto w-full px-4 mt-3">
+            <div class="bg-white/95 rounded-2xl px-4 py-2.5 sm:px-6 sm:py-3 shadow-sm border-2 border-amber-200 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+              <p class="text-sm sm:text-base font-bold text-stone-700">
+                ${allDone
+                  ? `🎉 <span class="text-amber-600">${escapeHtml(state.nickname)}</span>님, 5개 마을 여행을 모두 마쳤어요! 일지를 다시 보거나 축하 화면을 확인해 보세요.`
+                  : `🚐 <span class="text-amber-600">${escapeHtml(state.nickname)}</span>님, 지금은 <span class="underline decoration-amber-400 decoration-2 underline-offset-4 text-amber-900">${currentVillage.name}</span>에 머물고 있어요! (${vDone}/3 완료)`
+                }
+              </p>
+              <button
+                type="button"
+                onclick="toggleCamperView()"
+                class="shrink-0 px-3.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-display text-xs sm:text-sm transition cursor-pointer"
+              >
+                ${isOutside ? '🚪 캠핑카 안으로 들어가기' : '🏞️ 캠핑카 밖 풍경 보기'}
+              </button>
+            </div>
+          </div>
+
+          <!-- 메인 인터랙티브 공간 -->
+          <main class="relative z-10 flex-1 flex items-center justify-center w-full max-w-5xl mx-auto px-3 sm:px-6 py-3 sm:py-5">
+            ${isOutside ? renderCamperOutsideInteractive(currentVillage, allDone) : renderCamperInsideInteractive(currentVillage, allDone)}
+          </main>
+
+          <!-- 하단 빠른 이동 바 -->
+          <footer class="relative z-20 w-full max-w-4xl mx-auto px-4 pb-4 sm:pb-6">
+            <div class="bg-white/90 backdrop-blur-md rounded-3xl p-2.5 sm:p-3 shadow-lg border-2 border-amber-100 grid grid-cols-3 gap-2 sm:gap-3">
+              <button
+                type="button"
+                onclick="goToJournal()"
+                class="py-2.5 sm:py-3 px-2 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 transition cursor-pointer"
+              >
+                <span class="text-xl">📓</span>
+                <span class="font-display text-sm sm:text-base text-amber-950">여행 일지 & 도감</span>
+              </button>
+
+              <button
+                type="button"
+                onclick="continueJourney()"
+                class="py-2.5 sm:py-3 px-2 rounded-2xl clay-btn-yellow flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 cursor-pointer"
+              >
+                <span class="text-xl">${allDone ? '🏆' : '🧭'}</span>
+                <span class="font-display text-sm sm:text-base text-amber-950">${allDone ? '여행 완료 화면' : '여행 이어가기'}</span>
+              </button>
+
+              <button
+                type="button"
+                onclick="goToMap()"
+                class="py-2.5 sm:py-3 px-2 rounded-2xl bg-sky-50 hover:bg-sky-100 border border-sky-200 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 transition cursor-pointer"
+              >
+                <span class="text-xl">🗺️</span>
+                <span class="font-display text-sm sm:text-base text-sky-950">여행 지도</span>
+              </button>
+            </div>
+          </footer>
+        </div>
+      `;
+    }
+
+    // 캠핑카 내부 화면 (기존 여행 일지 + 여행 지도 보존 + 테이블 위 정체성 요정/알 자연스럽게 배치)
+    function renderCamperInsideInteractive(currentVillage, allDone) {
+      const hatched = isFairyHatched();
+      const season = SEASONS[state.seasonId] || SEASONS.spring;
+      const meDone = getVillageCompletedCount(0);
+
+      // 캠핑카 내부 요정 안내 문구
+      let fairySpeech = '';
+      if (!hatched) {
+        if (meDone === 0) {
+          fairySpeech = `알이 따뜻하게 움직이고 있어요! 나 마을 질문을 풀면 부화해요.`;
+        } else if (meDone === 1) {
+          fairySpeech = `톡톡! 알에 금이 갔어요! 조금만 더 힘내 볼까요?`;
+        } else {
+          fairySpeech = `짜잔~ 얼굴을 내밀었어요! 마지막 질문으로 완전히 만나요!`;
+        }
+      } else if (allDone) {
+        fairySpeech = `${escapeHtml(state.nickname)}님, 5개 마을 여행 완주를 정말 축하해요!`;
+      } else {
+        fairySpeech = `반가워요 ${escapeHtml(state.nickname)}님! ${currentVillage.name}으로 떠나볼까요?`;
+      }
+
+      return `
+        <div class="relative w-full rounded-[32px] overflow-hidden shadow-2xl border-4 border-amber-100 bg-[#E8DEC8] aspect-[4/3] sm:aspect-[16/10] max-h-[640px] flex flex-col justify-between">
+          <!-- 캠핑카 내부 배경 SVG -->
+          <svg viewBox="0 0 900 560" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="cabinWall" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#E7DEC9"/>
+                <stop offset="100%" stop-color="#CFC0A3"/>
+              </linearGradient>
+              <linearGradient id="woodTable" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#D49E59"/>
+                <stop offset="100%" stop-color="#B07938"/>
+              </linearGradient>
+              <linearGradient id="windshieldSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#87C9F2"/>
+                <stop offset="100%" stop-color="#CBEBFC"/>
+              </linearGradient>
+            </defs>
+
+            <rect width="900" height="560" fill="url(#cabinWall)"/>
+            <path d="M180 0 H720 L670 68 H230 Z" fill="#F2EAD9"/>
+            <rect x="0" y="0" width="230" height="92" rx="18" fill="#B58D63"/>
+
+            <!-- 앞유리 창문 -->
+            <rect x="275" y="78" width="350" height="145" rx="26" fill="url(#windshieldSky)" stroke="#635343" stroke-width="10"/>
+            <g fill="#FFFFFF">
+              <circle cx="345" cy="122" r="16"/><circle cx="365" cy="118" r="20"/><circle cx="385" cy="122" r="15"/>
+              <circle cx="535" cy="116" r="15"/><circle cx="555" cy="112" r="19"/><circle cx="574" cy="116" r="14"/>
+            </g>
+            <path d="M280 185 Q380 155 470 182 Q550 158 620 182 L620 218 L280 218 Z" fill="#82B856"/>
+
+            <!-- 룸미러 -->
+            <rect x="415" y="88" width="70" height="30" rx="10" fill="#B8DDF5" stroke="#5A4B3C" stroke-width="6"/>
+
+            <!-- 왼쪽 측면 창문 및 커튼 -->
+            <rect x="0" y="96" width="125" height="150" rx="20" fill="url(#windshieldSky)" stroke="#635343" stroke-width="10"/>
+            <path d="M0 198 Q65 180 120 202 L120 242 L0 242 Z" fill="#82B856"/>
+            <rect x="112" y="96" width="24" height="150" rx="8" fill="#E8C266"/>
+
+            <!-- 오른쪽 출입문 창문 -->
+            <rect x="765" y="92" width="135" height="230" rx="24" fill="#B9A68B" stroke="#635343" stroke-width="10"/>
+            <rect x="785" y="114" width="95" height="135" rx="16" fill="url(#windshieldSky)" stroke="#635343" stroke-width="7"/>
+            <path d="M788 205 Q835 182 878 198 L878 245 L788 245 Z" fill="#82B856"/>
+
+            <!-- 운전석 & 조수석 시트 -->
+            <rect x="205" y="185" width="155" height="145" rx="34" fill="#DFC9A6" stroke="#B89F7A" stroke-width="4"/>
+            <rect x="225" y="140" width="115" height="58" rx="22" fill="#E8D5B5" stroke="#B89F7A" stroke-width="4"/>
+            <rect x="540" y="185" width="155" height="145" rx="34" fill="#DFC9A6" stroke="#B89F7A" stroke-width="4"/>
+            <rect x="560" y="140" width="115" height="58" rx="22" fill="#E8D5B5" stroke="#B89F7A" stroke-width="4"/>
+
+            <!-- 왼쪽 소파 벤치 -->
+            <rect x="0" y="255" width="195" height="110" rx="28" fill="#E6D2B1"/>
+
+            <!-- 중앙 나무 테이블 -->
+            <path d="M55 365 Q55 315 140 315 H760 Q845 315 845 365 L875 560 H25 Z" fill="url(#woodTable)" stroke="#9C682C" stroke-width="5"/>
+
+            <!-- 왼쪽 파란 책과 웃는 미니 화분 -->
+            <rect x="12" y="340" width="84" height="20" rx="7" fill="#5B86C4"/>
+            <rect x="22" y="286" width="56" height="56" rx="18" fill="#F2E8D5"/>
+            <circle cx="42" cy="314" r="3" fill="#5A4B3C"/>
+            <circle cx="58" cy="314" r="3" fill="#5A4B3C"/>
+            <path d="M46 321 Q50 326 54 321" stroke="#5A4B3C" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <ellipse cx="42" cy="274" rx="10" ry="16" transform="rotate(-25 42 274)" fill="#62A852"/>
+            <ellipse cx="58" cy="274" rx="10" ry="16" transform="rotate(25 58 274)" fill="#78BD66"/>
+
+            <!-- 오른쪽 꽃무늬 머그컵과 따뜻한 랜턴 -->
+            <rect x="748" y="314" width="54" height="52" rx="14" fill="#F5EFE2"/>
+            <circle cx="775" cy="342" r="7" fill="#EAB844"/>
+            <rect x="812" y="268" width="66" height="110" rx="22" fill="#6E533B"/>
+            <rect x="826" y="295" width="38" height="54" rx="12" fill="#FCE588"/>
+          </svg>
+
+          <!-- 상단 운전석 앞유리 클릭 영역: 여행 이어가기 -->
+          <div class="relative z-10 flex justify-center pt-3 sm:pt-6 px-4">
+            <button
+              type="button"
+              onclick="continueJourney()"
+              class="interactive-prop group bg-white/90 hover:bg-white backdrop-blur-xs px-4 py-2 sm:px-6 sm:py-2.5 rounded-full shadow-lg border-3 border-amber-300 flex items-center gap-2"
+            >
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+              <span class="font-display text-sm sm:text-lg text-amber-950">
+                ${allDone
+                  ? '🏆 여행 완료 축하 화면 보기'
+                  : `🚐 ${currentVillage.name}으로 여행 이어가기 →`
+                }
+              </span>
+            </button>
+          </div>
+
+          <!-- 중앙 조수석/테이블 안쪽 정체성 요정 동반자 (기존 일지/지도 버튼을 가리지 않는 상단 중앙 영역에 배치) -->
+          <div class="relative z-20 flex flex-col items-center justify-center my-auto px-3">
+            <!-- 요정 말풍선 -->
+            <div class="bg-white/95 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-2xl shadow-md border-2 border-amber-200 mb-1 max-w-[280px] sm:max-w-sm text-center">
+              <p class="font-display text-xs sm:text-sm text-stone-800 leading-snug">
+                ${fairySpeech}
+              </p>
+            </div>
+
+            <!-- 클릭 가능한 정체성 요정 / 부화 알 버튼 -->
+            <button
+              type="button"
+              onclick="openFairyPopupModal()"
+              class="interactive-prop group relative flex flex-col items-center focus:outline-none"
+              aria-label="나의 정체성 요정 정보 열기"
+            >
+              <div class="animate-fairy drop-shadow-md">
+                ${renderCurrentCompanionSVG(null, 'w-24 h-24 sm:w-32 sm:h-32')}
+              </div>
+              <span class="px-3 py-0.5 rounded-full bg-white/95 border-2 border-amber-300 text-amber-950 font-display text-xs shadow-xs group-hover:bg-amber-300 transition">
+                ✨ ${hatched ? season.name : '요정 알'} (클릭해서 보기)
+              </span>
+            </button>
+          </div>
+
+          <!-- 하단 나무 테이블 위 2개의 핵심 인터랙티브 사물 (여행 일지 & 여행 지도 - 가려지지 않도록 하단 유지) -->
+          <div class="relative z-10 grid grid-cols-2 gap-3 sm:gap-8 px-5 sm:px-16 pb-3 sm:pb-7 items-end">
+            <!-- 1. 왼쪽: 스프링 노트 '오늘의 여행 일지' -->
+            <button
+              type="button"
+              onclick="goToJournal()"
+              class="interactive-prop group relative mx-auto w-full max-w-[250px] text-left focus:outline-none"
+              aria-label="오늘의 여행 일지 열기"
+            >
+              <div class="relative bg-[#FCF7E8] rounded-2xl sm:rounded-3xl p-3 sm:p-4 border-b-8 border-r-4 border-[#D6C9AD] shadow-xl transform -rotate-2 group-hover:rotate-0 transition-transform">
+                <div class="absolute -left-2.5 top-3 bottom-3 flex flex-col justify-between py-1">
+                  <span class="w-3.5 h-1.5 bg-stone-700 rounded-full block"></span>
+                  <span class="w-3.5 h-1.5 bg-stone-700 rounded-full block"></span>
+                  <span class="w-3.5 h-1.5 bg-stone-700 rounded-full block"></span>
+                  <span class="w-3.5 h-1.5 bg-stone-700 rounded-full block"></span>
+                </div>
+                <div class="pl-2">
+                  <div class="flex items-center gap-1.5 mb-1">
+                    <span class="text-amber-400 text-sm sm:text-lg">☀️</span>
+                    <span class="font-display text-xs sm:text-base text-stone-800">오늘의 여행 일지</span>
+                  </div>
+                  <div class="space-y-1.5 my-1.5">
+                    <div class="h-0.5 bg-stone-300 w-full"></div>
+                    <div class="h-0.5 bg-stone-300 w-4/5"></div>
+                  </div>
+                  <div class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] sm:text-xs font-bold group-hover:bg-amber-400 group-hover:text-amber-950 transition">
+                    <span>일지 & 요정 도감</span>
+                  </div>
+                </div>
+              </div>
+            </button>
+
+            <!-- 2. 오른쪽: 접이식 종이 여행 지도 -->
+            <button
+              type="button"
+              onclick="goToMap()"
+              class="interactive-prop group relative mx-auto w-full max-w-[250px] text-center focus:outline-none"
+              aria-label="여행 지도 열기"
+            >
+              <div class="relative bg-gradient-to-br from-[#F7FAFC] via-[#EBF1F6] to-[#DCE5EE] rounded-2xl sm:rounded-3xl p-3 sm:p-4 border-b-8 border-l-4 border-[#C2CEDB] shadow-xl transform rotate-2 group-hover:rotate-0 transition-transform overflow-hidden">
+                <div class="absolute inset-y-0 left-1/3 w-px bg-slate-300/80"></div>
+                <div class="absolute inset-y-0 left-2/3 w-px bg-slate-300/80"></div>
+                <div class="relative z-10 flex flex-col items-center">
+                  <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-sky-100 flex items-center justify-center text-xl sm:text-2xl mb-1 shadow-inner">
+                    🗺️
+                  </div>
+                  <span class="font-display text-xs sm:text-base text-slate-800">5개 마을 여행 지도</span>
+                  <span class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-100 text-sky-900 text-[11px] sm:text-xs font-bold group-hover:bg-sky-400 group-hover:text-white transition">
+                    <span>클릭해서 지도 펼치기</span>
+                  </span>
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // 캠핑카 외부 풍경 화면
+    function renderCamperOutsideInteractive(currentVillage, allDone) {
+      return `
+        <div class="relative w-full rounded-[32px] overflow-hidden shadow-2xl border-4 border-white aspect-[4/3] sm:aspect-[16/10] max-h-[640px] flex flex-col items-center justify-center p-4">
+          <div class="absolute inset-0 pointer-events-none">
+            ${renderOutsideScenerySVG()}
+          </div>
+
+          <div class="relative z-10 bg-white/90 backdrop-blur-xs px-5 py-2.5 rounded-full shadow-md border-2 border-amber-200 mb-2 text-center">
+            <p class="font-display text-base sm:text-lg text-amber-950">
+              캠핑카 문을 클릭하면 아늑한 실내로 들어갈 수 있어요!
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onclick="toggleCamperView()"
+            class="interactive-prop relative z-10 my-2 flex flex-col items-center focus:outline-none"
+            aria-label="캠핑카 내부로 들어가기"
+          >
+            <div class="animate-float">
+              ${renderCampervanSVG('w-72 h-48 sm:w-96 sm:h-64')}
+            </div>
+            <span class="mt-2 px-5 py-2 rounded-full clay-btn-yellow font-display text-base sm:text-lg text-amber-950 shadow-lg">
+              🚪 캠핑카 안으로 들어가기
+            </span>
+          </button>
+        </div>
+      `;
+    }
+
+    /**
+     * ============================================================================
+     * 화면 3: 여행 지도 화면 (5개 마을 구불구불 도로 입체 섬 지도)
+     * ============================================================================
+     */
+    function renderMapScreen() {
+      const nodePositions = [
+        { x: 14, y: 74 }, // 나 마을
+        { x: 31, y: 34 }, // 가족 마을
+        { x: 51, y: 74 }, // 친구 마을
+        { x: 71, y: 34 }, // 지역사회 마을
+        { x: 87, y: 74 }  // 진로 마을
+      ];
+
+      return `
+        <div class="min-h-screen flex flex-col bg-gradient-to-b from-[#F9F6EE] to-[#EFE8D8]">
+          ${renderTopHUD('지도')}
+
+          <main class="flex-1 w-full max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <h1 class="font-display text-2xl sm:text-3xl text-amber-950 flex items-center gap-2">
+                  <span>🗺️</span>
+                  <span>${escapeHtml(state.nickname)}님의 5개 마을 여행 지도</span>
+                </h1>
+                <p class="text-xs sm:text-sm text-stone-600 mt-0.5">
+                  마을을 순서대로 여행하며 질문을 완료해 보세요. 완료할 때마다 정체성 요정이 함께 성장해요!
+                </p>
+              </div>
+              <button
+                type="button"
+                onclick="goToCamper()"
+                class="clay-btn-wood px-4 py-2.5 rounded-2xl text-white font-display text-sm sm:text-base flex items-center gap-1.5 cursor-pointer"
+              >
+                <span>🚐 캠핑카로 돌아가기</span>
+              </button>
+            </div>
+
+            <!-- 상태 범례 -->
+            <div class="flex flex-wrap items-center gap-3 sm:gap-5 bg-white/85 px-4 py-2.5 rounded-2xl border border-amber-200/80 mb-4 text-xs sm:text-sm font-bold">
+              <span class="flex items-center gap-1.5 text-emerald-700">
+                <span class="w-3.5 h-3.5 rounded-full bg-emerald-500 inline-block"></span> 방문 완료
+              </span>
+              <span class="flex items-center gap-1.5 text-amber-700">
+                <span class="w-3.5 h-3.5 rounded-full bg-amber-400 ring-2 ring-amber-600 inline-block"></span> 현재 여행 중 (캠핑카 위치)
+              </span>
+              <span class="flex items-center gap-1.5 text-stone-400">
+                <span class="w-3.5 h-3.5 rounded-full bg-stone-300 inline-block"></span> 아직 방문 전 (잠금)
+              </span>
+            </div>
+
+            <!-- 데스크톱/태블릿용 구불구불 입체 지도 캔버스 -->
+            <div class="relative w-full bg-white rounded-[32px] shadow-xl border-4 border-amber-100 p-4 sm:p-6 overflow-hidden">
+              <div class="hidden md:block relative w-full h-[460px]">
+                <svg viewBox="0 0 1000 460" class="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M 140 340 C 230 340, 220 155, 310 155 C 410 155, 410 340, 510 340 C 610 340, 610 155, 710 155 C 800 155, 790 340, 870 340"
+                    fill="none"
+                    stroke="#D6C7B2"
+                    stroke-width="44"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M 140 340 C 230 340, 220 155, 310 155 C 410 155, 410 340, 510 340 C 610 340, 610 155, 710 155 C 800 155, 790 340, 870 340"
+                    fill="none"
+                    stroke="#EFE4D2"
+                    stroke-width="36"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M 140 340 C 230 340, 220 155, 310 155 C 410 155, 410 340, 510 340 C 610 340, 610 155, 710 155 C 800 155, 790 340, 870 340"
+                    fill="none"
+                    stroke="#C5B399"
+                    stroke-width="4"
+                    stroke-dasharray="12 12"
+                    stroke-linecap="round"
+                  />
+                </svg>
+
+                ${VILLAGES.map((v, idx) => {
+                  const pos = nodePositions[idx];
+                  const completed = isVillageCompleted(idx);
+                  const isCurrent = state.currentVillageIndex === idx && !isAllCompleted();
+                  const unlocked = isVillageUnlocked(idx);
+                  const doneCount = getVillageCompletedCount(idx);
+
+                  return `
+                    <div
+                      style="left: ${pos.x}%; top: ${pos.y}%;"
+                      class="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center z-10"
+                    >
+                      <div class="mb-1.5 px-4 py-1 rounded-2xl font-display text-base shadow-md border-2 ${
+                        completed
+                          ? 'bg-emerald-100 border-emerald-400 text-emerald-950'
+                          : isCurrent
+                            ? 'bg-amber-300 border-amber-500 text-amber-950'
+                            : unlocked
+                              ? 'bg-amber-100 border-amber-300 text-amber-900'
+                              : 'bg-stone-100 border-stone-300 text-stone-400'
+                      }">
+                        ${v.shortName}
+                      </div>
+
+                      <button
+                        type="button"
+                        onclick="selectVillageOnMap(${idx})"
+                        class="relative group rounded-full p-2 transition-transform focus:outline-none ${
+                          unlocked ? 'cursor-pointer hover:scale-110' : 'cursor-not-allowed opacity-65 grayscale'
+                        } ${isCurrent ? 'pulse-ring' : ''}"
+                      >
+                        ${renderVillageIslandSVG(v.id, 'w-28 h-28')}
+
+                        ${completed ? `
+                          <span class="absolute -top-1 -right-1 w-8 h-8 rounded-full bg-emerald-500 text-white font-bold flex items-center justify-center shadow-md border-2 border-white text-sm">
+                            ✓
+                          </span>
+                        ` : !unlocked ? `
+                          <span class="absolute inset-0 flex items-center justify-center">
+                            <span class="w-10 h-10 rounded-full bg-stone-800/75 text-white flex items-center justify-center text-lg shadow">
+                              🔒
+                            </span>
+                          </span>
+                        ` : ''}
+
+                        ${isCurrent ? `
+                          <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-amber-400 text-amber-950 px-2.5 py-0.5 rounded-full text-xs font-display shadow-md border-2 border-white whitespace-nowrap animate-camper">
+                            🚐 현재 위치
+                          </div>
+                        ` : ''}
+                      </button>
+
+                      <span class="mt-2 text-xs font-bold px-2.5 py-0.5 rounded-full ${
+                        completed ? 'bg-emerald-50 text-emerald-700' : unlocked ? 'bg-amber-50 text-amber-800' : 'bg-stone-100 text-stone-400'
+                      }">
+                        ${v.name} (${doneCount}/3)
+                      </span>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <!-- 모바일/작은 화면용 세로형 연결 경로 지도 -->
+              <div class="md:hidden flex flex-col items-center space-y-2 py-2">
+                ${VILLAGES.map((v, idx) => {
+                  const completed = isVillageCompleted(idx);
+                  const isCurrent = state.currentVillageIndex === idx && !isAllCompleted();
+                  const unlocked = isVillageUnlocked(idx);
+                  const doneCount = getVillageCompletedCount(idx);
+
+                  return `
+                    <div class="w-full flex flex-col items-center">
+                      <button
+                        type="button"
+                        onclick="selectVillageOnMap(${idx})"
+                        class="w-full flex items-center justify-between p-3.5 rounded-3xl border-3 transition text-left ${
+                          completed
+                            ? 'bg-emerald-50/80 border-emerald-300'
+                            : isCurrent
+                              ? 'bg-amber-50 border-amber-400 shadow-md'
+                              : unlocked
+                                ? 'bg-white border-amber-200'
+                                : 'bg-stone-100 border-stone-200 opacity-65'
+                        }"
+                      >
+                        <div class="flex items-center gap-3">
+                          <div class="relative shrink-0">
+                            ${renderVillageIslandSVG(v.id, 'w-16 h-16')}
+                            ${!unlocked ? '<span class="absolute inset-0 flex items-center justify-center text-lg">🔒</span>' : ''}
+                          </div>
+                          <div>
+                            <div class="flex items-center gap-2">
+                              <span class="font-display text-lg text-stone-800">${v.order}. ${v.name}</span>
+                              ${isCurrent ? '<span class="px-2 py-0.5 rounded-full bg-amber-400 text-amber-950 font-display text-xs">🚐 현재 위치</span>' : ''}
+                            </div>
+                            <p class="text-xs text-stone-500 mt-0.5">${v.description}</p>
+                          </div>
+                        </div>
+
+                        <div class="shrink-0 ml-2 text-right">
+                          <span class="inline-block px-2.5 py-1 rounded-xl text-xs font-bold ${
+                            completed
+                              ? 'bg-emerald-500 text-white'
+                              : unlocked
+                                ? 'bg-amber-200 text-amber-950'
+                                : 'bg-stone-200 text-stone-500'
+                          }">
+                            ${completed ? '완료 ✓' : `${doneCount}/3`}
+                          </span>
+                        </div>
+                      </button>
+
+                      ${idx < VILLAGES.length - 1 ? `
+                        <div class="h-6 border-l-4 border-dashed ${isVillageCompleted(idx) ? 'border-emerald-400' : 'border-amber-300'} my-0.5"></div>
+                      ` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </main>
+        </div>
+      `;
+    }
+
+    /**
+     * ============================================================================
+     * 화면 4: 마을별 질문 화면 (정체성 요정 안내 말풍선 + 부화 단계 연동 + 감정 스티커)
+     * - 실제 답변은 종이 수첩에 작성하므로 텍스트 입력창 없음!
+     * - 제공된 15개 질문 원문 100% 그대로 표시
+     * ============================================================================
+     */
+    function renderQuestionScreen() {
+      const vIdx = state.activeVillageIndex;
+      const qIdx = state.activeQuestionIndex;
+      const village = VILLAGES[vIdx];
+      const questionText = village.questions[qIdx];
+      const isDone = state.completedQuestions[vIdx][qIdx];
+      const selectedSticker = state.questionStickers[vIdx][qIdx] || '';
+      const isLastQuestionInVillage = qIdx === village.questions.length - 1;
+      const isLastVillage = vIdx === VILLAGES.length - 1;
+
+      const season = SEASONS[state.seasonId] || SEASONS.spring;
+      const hatched = isFairyHatched();
+      const meDoneCount = getVillageCompletedCount(0);
+
+      // 현재 질문 화면에서 요정/알이 전하는 안내 및 격려 문구
+      let fairyBubbleText = village.fairyPrompt;
+      if (vIdx === 0) {
+        if (state.hatchAnimStage === 'step50') {
+          fairyBubbleText = '와! 알 껍질이 반짝이며 갈라지기 시작했어요!';
+        } else if (state.hatchAnimStage === 'step75') {
+          fairyBubbleText = '까꿍! 알 속에서 요정이 빼꼼 얼굴을 내밀었어요!';
+        } else if (isDone && meDoneCount === 3) {
+          fairyBubbleText = '축하해요! 나만의 정체성 요정이 태어났어요. 이제 요정과 함께 더 넓은 세상으로 여행을 떠나 볼까요?';
+        } else if (isDone && meDoneCount === 2) {
+          fairyBubbleText = '알 속에서 요정이 얼굴을 내밀었어요! 마지막 질문까지 함께해 줘서 고마워요!';
+        } else if (isDone && meDoneCount === 1) {
+          fairyBubbleText = '알에 귀여운 금이 갔어요! 수첩에 멋진 이야기를 적어 주었군요!';
+        }
+      } else if (isDone) {
+        if (isLastQuestionInVillage) {
+          fairyBubbleText = `${village.name} 탐색을 멋지게 마무리했어요! 다음 마을로 함께 출발해 볼까요?`;
+        } else {
+          fairyBubbleText = `수첩에 소중한 생각을 잘 담아냈어요! 다음 질문도 함께 살펴봐요.`;
+        }
+      }
+
+      // 표시할 요정/알 일러스트 (나 마을은 현재 부화 단계, 그 외 마을은 해당 마을 소품 요정)
+      const companionVisual = vIdx === 0
+        ? renderHatchingStageSVG(
+            state.seasonId,
+            hatched ? 'hatched' : getFairyHatchStage(),
+            'w-24 h-24 sm:w-28 sm:h-28'
+          )
+        : renderFairySVG(state.seasonId, village.id, 'w-24 h-24 sm:w-28 sm:h-28');
+
+      // 나 마을 부화 완료 시 renderFairySVG 사용
+      const finalCompanionVisual = (vIdx === 0 && hatched)
+        ? renderFairySVG(state.seasonId, 'me', 'w-24 h-24 sm:w-28 sm:h-28')
+        : companionVisual;
+
+      return `
+        <div class="min-h-screen flex flex-col bg-gradient-to-b ${village.islandBg}">
+          ${renderTopHUD(village.name)}
+
+          <main class="flex-1 w-full max-w-3xl mx-auto px-4 py-4 sm:py-6 flex flex-col justify-center">
+            <!-- 상단 네비게이션 -->
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <button
+                type="button"
+                onclick="goToMap()"
+                class="px-4 py-2 rounded-2xl bg-white/90 hover:bg-white text-stone-700 font-display text-sm sm:text-base shadow-xs border border-stone-200 flex items-center gap-1.5 cursor-pointer"
+              >
+                <span>🗺️ 여행 지도</span>
+              </button>
+              <button
+                type="button"
+                onclick="goToCamper()"
+                class="px-4 py-2 rounded-2xl bg-white/90 hover:bg-white text-stone-700 font-display text-sm sm:text-base shadow-xs border border-stone-200 flex items-center gap-1.5 cursor-pointer"
+              >
+                <span>🚐 캠핑카로</span>
+              </button>
+            </div>
+
+            <!-- 메인 질문 카드 -->
+            <div class="clay-card p-5 sm:p-9 border-4 border-white relative overflow-hidden">
+              <!-- 마을 정보 헤더 -->
+              <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pb-4 border-b-2 border-dashed border-amber-200">
+                <div class="flex items-center gap-3">
+                  <div class="bg-amber-50 rounded-3xl p-1.5 border-2 border-amber-200/70 shrink-0">
+                    ${renderVillageIslandSVG(village.id, 'w-14 h-14 sm:w-18 sm:h-18')}
+                  </div>
+                  <div>
+                    <span class="inline-block px-3 py-0.5 rounded-full text-white text-xs font-bold mb-1 ${village.badgeBg}">
+                      ${village.order}번째 여행지
+                    </span>
+                    <h1 class="font-display text-2xl sm:text-3xl text-stone-800">
+                      ${village.name}
+                    </h1>
+                    <p class="text-xs sm:text-sm text-stone-500">${village.description}</p>
+                  </div>
+                </div>
+
+                <!-- 현재 질문 번호 -->
+                <div class="flex flex-col items-center sm:items-end shrink-0">
+                  <div class="px-4 py-1.5 rounded-2xl bg-amber-100 border-2 border-amber-300 font-display text-lg sm:text-xl text-amber-950">
+                    질문 ${qIdx + 1} / ${village.questions.length}
+                  </div>
+                  <div class="flex items-center gap-1.5 mt-2">
+                    ${village.questions.map((_, i) => `
+                      <span class="h-2.5 rounded-full transition-all ${
+                        i === qIdx
+                          ? 'w-7 bg-amber-500'
+                          : state.completedQuestions[vIdx][i]
+                            ? 'w-2.5 bg-emerald-500'
+                            : 'w-2.5 bg-stone-300'
+                      }"></span>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+
+              <!-- 정체성 요정 안내 및 부화 상태 배너 -->
+              <div class="mt-4 bg-gradient-to-r from-amber-50/90 via-white to-amber-50/90 rounded-3xl p-3.5 sm:p-4 border-2 border-amber-200/90 flex flex-col sm:flex-row items-center gap-3 sm:gap-4">
+                <div class="shrink-0 animate-fairy ${state.hatchAnimStage !== 'none' ? 'animate-egg-wobble' : ''}">
+                  ${finalCompanionVisual}
+                </div>
+                <div class="flex-1 text-center sm:text-left">
+                  <div class="flex items-center justify-center sm:justify-start gap-2 mb-1">
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border ${season.badgeClass}">
+                      ${vIdx === 0 && !hatched ? `${season.name}의 알 (부화 ${meDoneCount}/3)` : `${season.name} · ${village.shortName}`}
+                    </span>
+                    ${vIdx === 0 ? `
+                      <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
+                        부화 진행률 ${getHatchProgressPercent()}%
+                      </span>
+                    ` : ''}
+                  </div>
+                  <p class="font-display text-base sm:text-lg text-stone-800 leading-snug">
+                    “${fairyBubbleText}”
+                  </p>
+                </div>
+              </div>
+
+              <!-- 질문 내용 본문 (제공된 원문 그대로 출력) -->
+              <div class="my-6 sm:my-7 text-center px-2 relative">
+                <span class="inline-block text-amber-400 font-display text-3xl leading-none mb-1">“</span>
+                <h2 class="font-display text-2xl sm:text-3xl md:text-4xl text-stone-800 leading-snug break-keep">
+                  ${escapeHtml(questionText)}
+                </h2>
+                <span class="inline-block text-amber-400 font-display text-3xl leading-none mt-1">”</span>
+
+                ${isDone ? `
+                  <div class="mt-3 flex justify-center">
+                    <div class="stamp-animate inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-emerald-100 border-2 border-emerald-500 text-emerald-800 font-display text-base sm:text-lg shadow-xs">
+                      <span>💮</span>
+                      <span>수첩 기록 & 질문 완료!</span>
+                    </div>
+                  </div>
+                ` : ''}
+              </div>
+
+              <!-- 오프라인 종이 수첩 작성 안내 + 오늘의 마음 스티커 선택 (답변 텍스트 입력창 없음) -->
+              <div class="bg-amber-50/90 border-2 border-amber-200 rounded-2xl p-4 sm:p-5 text-center mb-5">
+                <p class="font-display text-lg sm:text-xl text-amber-950 flex items-center justify-center gap-2">
+                  <span>✏️</span>
+                  <span>종이 여행 수첩에 나만의 이야기를 기록해 보세요!</span>
+                </p>
+                <p class="text-xs sm:text-sm text-stone-600 mt-1">
+                  ${escapeHtml(state.nickname)}님의 종이 수첩에 자유롭게 적은 뒤, 마음 스티커를 고르고 아래 <strong>'답변 완료!'</strong> 버튼을 눌러주세요.
+                </p>
+
+                <!-- 감정/마음 스티커 선택 바 -->
+                <div class="mt-3 pt-3 border-t border-amber-200/70 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+                  <span class="text-xs font-bold text-amber-900 mr-1">오늘의 마음 스티커:</span>
+                  ${MOOD_STICKERS.map(st => {
+                    const active = selectedSticker === st.id;
+                    return `
+                      <button
+                        type="button"
+                        onclick="selectQuestionSticker('${st.id}')"
+                        class="px-2.5 py-1 rounded-full text-xs font-bold transition flex items-center gap-1 cursor-pointer ${
+                          active
+                            ? 'bg-amber-400 text-amber-950 ring-2 ring-amber-600 shadow-xs scale-105'
+                            : 'bg-white/90 text-stone-600 hover:bg-amber-100 border border-amber-200'
+                        }"
+                      >
+                        <span>${st.emoji}</span>
+                        <span>${st.label}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              <!-- '답변 완료!' 메인 액션 버튼 -->
+              <div class="mb-5">
+                <button
+                  type="button"
+                  onclick="completeCurrentQuestion()"
+                  class="w-full py-4 rounded-2xl font-display text-xl sm:text-2xl flex items-center justify-center gap-2 cursor-pointer transition ${
+                    isDone
+                      ? 'bg-emerald-100 text-emerald-800 border-3 border-emerald-400 hover:bg-emerald-200'
+                      : 'clay-btn-green text-white'
+                  }"
+                >
+                  <span>${isDone ? '✅ 답변 완료됨! (기록 완료)' : '✨ 답변 완료!'}</span>
+                </button>
+              </div>
+
+              <!-- 하단 이전 질문 / 다음 질문(또는 다음 마을로 이동하기) 버튼 영역 -->
+              <div class="grid grid-cols-2 gap-3 sm:gap-4 pt-2 border-t border-stone-200/80">
+                <button
+                  type="button"
+                  onclick="prevQuestion()"
+                  ${qIdx === 0 ? 'disabled' : ''}
+                  class="py-3.5 px-4 rounded-2xl font-display text-base sm:text-lg flex items-center justify-center gap-1.5 transition ${
+                    qIdx === 0
+                      ? 'bg-stone-100 text-stone-400 cursor-not-allowed'
+                      : 'bg-stone-200 hover:bg-stone-300 text-stone-800 cursor-pointer'
+                  }"
+                >
+                  <span>← 이전 질문</span>
+                </button>
+
+                ${!isLastQuestionInVillage ? `
+                  <button
+                    type="button"
+                    onclick="nextQuestion()"
+                    ${!isDone ? 'disabled' : ''}
+                    class="py-3.5 px-4 rounded-2xl font-display text-base sm:text-lg flex items-center justify-center gap-1.5 transition ${
+                      !isDone
+                        ? 'bg-stone-100 text-stone-400 cursor-not-allowed'
+                        : 'clay-btn-blue text-white cursor-pointer'
+                    }"
+                  >
+                    <span>다음 질문 →</span>
+                  </button>
+                ` : `
+                  <button
+                    type="button"
+                    onclick="moveToNextVillage()"
+                    ${!isDone ? 'disabled' : ''}
+                    class="py-3.5 px-4 rounded-2xl font-display text-base sm:text-lg flex items-center justify-center gap-1.5 transition ${
+                      !isDone
+                        ? 'bg-stone-100 text-stone-400 cursor-not-allowed'
+                        : 'clay-btn-yellow text-amber-950 cursor-pointer'
+                    }"
+                  >
+                    <span>${isLastVillage ? '🎉 여행 완료하기!' : '🚐 다음 마을로 이동하기'}</span>
+                  </button>
+                `}
+              </div>
+            </div>
+          </main>
+        </div>
+      `;
+    }
+
+    /**
+     * ============================================================================
+     * 화면 5: 여행 일지 & 정체성 요정 도감 화면 (스프링 노트)
+     * - 탭 1: 나의 여행 기록 (5개 마을별 질문 완료 및 감정 스티커 다이어리)
+     * - 탭 2: 나의 정체성 요정 도감 (알 부화 4단계 + 5개 마을별 요정 모습 수집 도감)
+     * ============================================================================
+     */
+    function renderJournalScreen() {
+      const percent = getProgressPercent();
+      const totalDone = getTotalCompletedCount();
+      const totalQuestions = getTotalQuestionsCount();
+      const completedVillagesCount = VILLAGES.filter((_, i) => isVillageCompleted(i)).length;
+      const season = SEASONS[state.seasonId] || SEASONS.spring;
+      const hatched = isFairyHatched();
+      const meDone = getVillageCompletedCount(0);
+
+      // 도감용 부화 단계 데이터
+      const hatchSteps = [
+        { stage: 'egg_0', label: '0단계: 발견한 알', desc: '여행 시작 시 지급', unlocked: true },
+        { stage: 'egg_25', label: '1단계: 금이 간 알', desc: '나 마을 1/3 완료', unlocked: meDone >= 1 },
+        { stage: 'egg_75', label: '2단계: 얼굴 내민 요정', desc: '나 마을 2/3 완료', unlocked: meDone >= 2 },
+        { stage: 'hatched', label: '3단계: 요정 탄생!', desc: '나 마을 3/3 완료', unlocked: hatched }
+      ];
+
+      return `
+        <div class="min-h-screen flex flex-col bg-[#E8DEC8]">
+          ${renderTopHUD('오늘의 여행 일지')}
+
+          <main class="flex-1 w-full max-w-4xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
+            <!-- 상단 돌아가기 바 -->
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <h1 class="font-display text-2xl sm:text-3xl text-amber-950 flex items-center gap-2">
+                <span>📓</span>
+                <span>나의 여행 여권 & 정체성 요정 도감</span>
+              </h1>
+              <button
+                type="button"
+                onclick="goToCamper()"
+                class="clay-btn-wood px-4 py-2.5 rounded-2xl text-white font-display text-sm sm:text-base cursor-pointer shrink-0"
+              >
+                <span>🚐 캠핑카로 돌아가기</span>
+              </button>
+            </div>
+
+            <!-- 펼쳐진 스프링 수첩 컨테이너 -->
+            <div class="relative journal-paper rounded-[32px] border-4 border-[#D6C7A9] p-5 sm:p-8">
+              <!-- 수첩 상단 여행자 & 정체성 요정 여권 프로필 카드 -->
+              <div class="bg-white/95 rounded-3xl p-4 sm:p-6 border-2 border-amber-200 shadow-xs mb-5 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                  <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-amber-50 border-2 border-amber-300 flex items-center justify-center shrink-0 p-1">
+                    ${renderCurrentCompanionSVG(null, 'w-18 h-18 sm:w-20 sm:h-20')}
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="text-xs font-bold text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full">
+                        MY TRIP PASSPORT
+                      </span>
+                      <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border ${season.badgeClass}">
+                        ${season.name}
+                      </span>
+                    </div>
+                    <h2 class="font-display text-2xl sm:text-3xl text-stone-800 mt-1">
+                      여행자: <span class="text-amber-600">${escapeHtml(state.nickname)}</span>
+                    </h2>
+                    <p class="text-xs sm:text-sm text-stone-500 mt-0.5">
+                      생년월일: ${escapeHtml(state.birthdate)} · 완료한 마을: <strong>${completedVillagesCount} / 5개</strong>
+                    </p>
+                  </div>
+                </div>
+
+                <!-- 전체 여행 진행률 요약 -->
+                <div class="w-full md:w-auto bg-amber-50 rounded-2xl p-3.5 border border-amber-200 min-w-[220px]">
+                  <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-amber-950 mb-1.5">
+                    <span>전체 여행 진행률</span>
+                    <span class="font-display text-lg text-emerald-700">${percent}% (${totalDone}/${totalQuestions})</span>
+                  </div>
+                  <div class="w-full h-3 bg-amber-200/70 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-amber-400 to-emerald-500 rounded-full transition-all" style="width: ${percent}%"></div>
+                  </div>
+                  <p class="text-[11px] text-amber-800 mt-1.5 font-bold">
+                    요정 부화 상태: ${hatched ? '✨ 부화 완료! 마을 탐험 중' : `🥚 부화 진행 중 (${meDone}/3)`}
+                  </p>
+                </div>
+              </div>
+
+              <!-- 탭 전환 버튼: [나의 여행 기록] / [나의 정체성 요정 도감] -->
+              <div class="grid grid-cols-2 gap-2.5 bg-amber-100/80 p-1.5 rounded-2xl border border-amber-200 mb-6">
+                <button
+                  type="button"
+                  onclick="switchJournalTab('records')"
+                  class="py-2.5 px-3 rounded-xl font-display text-base sm:text-lg transition flex items-center justify-center gap-1.5 cursor-pointer ${
+                    state.journalTab === 'records'
+                      ? 'bg-white text-amber-950 shadow-sm border border-amber-200'
+                      : 'text-amber-900/70 hover:text-amber-950'
+                  }"
+                >
+                  <span>📝 나의 여행 기록</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="switchJournalTab('dex')"
+                  class="py-2.5 px-3 rounded-xl font-display text-base sm:text-lg transition flex items-center justify-center gap-1.5 cursor-pointer ${
+                    state.journalTab === 'dex'
+                      ? 'bg-white text-amber-950 shadow-sm border border-amber-200'
+                      : 'text-amber-900/70 hover:text-amber-950'
+                  }"
+                >
+                  <span>🧚 나의 정체성 요정 도감</span>
+                </button>
+              </div>
+
+              ${state.journalTab === 'records' ? `
+                <!-- 탭 1: 5개 마을별 여행 완료 여부 및 질문 체크리스트 -->
+                <div class="space-y-5">
+                  ${VILLAGES.map((village, vIdx) => {
+                    const vDoneCount = getVillageCompletedCount(vIdx);
+                    const vComplete = isVillageCompleted(vIdx);
+                    const isCurrent = state.currentVillageIndex === vIdx && !isAllCompleted();
+                    const unlocked = isVillageUnlocked(vIdx);
+
+                    let statusBadge = '';
+                    if (vComplete) {
+                      statusBadge = `<span class="px-3 py-1 rounded-full bg-emerald-500 text-white font-display text-xs sm:text-sm">✓ 여행 완료</span>`;
+                    } else if (isCurrent) {
+                      statusBadge = `<span class="px-3 py-1 rounded-full bg-amber-400 text-amber-950 font-display text-xs sm:text-sm">🚐 현재 여행 중</span>`;
+                    } else if (unlocked) {
+                      statusBadge = `<span class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 font-display text-xs sm:text-sm">방문 가능</span>`;
+                    } else {
+                      statusBadge = `<span class="px-3 py-1 rounded-full bg-stone-200 text-stone-500 font-display text-xs sm:text-sm">🔒 방문 전</span>`;
+                    }
+
+                    return `
+                      <section class="bg-white/95 rounded-3xl p-4 sm:p-6 border-2 ${
+                        vComplete ? 'border-emerald-300' : isCurrent ? 'border-amber-300' : 'border-stone-200'
+                      } shadow-xs">
+                        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 mb-3 border-b border-stone-200">
+                          <div class="flex items-center gap-3">
+                            ${renderVillageIslandSVG(village.id, 'w-12 h-12 sm:w-14 sm:h-14 shrink-0')}
+                            <div>
+                              <div class="flex items-center gap-2 flex-wrap">
+                                <h3 class="font-display text-xl sm:text-2xl text-stone-800">
+                                  ${village.order}. ${village.name}
+                                </h3>
+                                ${statusBadge}
+                              </div>
+                              <p class="text-xs text-stone-500 mt-0.5">
+                                질문 완료 현황: <strong class="${vComplete ? 'text-emerald-700' : 'text-amber-700'}">${vDoneCount}/3</strong>
+                              </p>
+                            </div>
+                          </div>
+
+                          ${unlocked ? `
+                            <button
+                              type="button"
+                              onclick="openVillageQuestion(${vIdx}, 0)"
+                              class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-display text-xs sm:text-sm transition cursor-pointer"
+                            >
+                              ${vComplete ? '질문 다시 보기 →' : '이어서 탐색하기 →'}
+                            </button>
+                          ` : ''}
+                        </div>
+
+                        <ul class="space-y-2.5">
+                          ${village.questions.map((qText, qIdx) => {
+                            const qDone = state.completedQuestions[vIdx][qIdx];
+                            const stId = state.questionStickers[vIdx][qIdx];
+                            const stObj = MOOD_STICKERS.find(s => s.id === stId);
+                            return `
+                              <li class="flex items-start gap-3 p-3 rounded-2xl transition ${
+                                qDone
+                                  ? 'bg-emerald-50/90 border border-emerald-200 text-stone-800'
+                                  : 'bg-stone-50/80 border border-stone-200/70 text-stone-400'
+                              }">
+                                <span class="mt-0.5 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
+                                  qDone
+                                    ? 'bg-emerald-500 text-white shadow-xs'
+                                    : 'bg-stone-200 text-stone-400'
+                                }">
+                                  ${qDone ? '✓' : qIdx + 1}
+                                </span>
+                                <div class="flex-1 text-sm sm:text-base font-medium leading-snug">
+                                  <span class="${qDone ? 'text-stone-800 font-bold' : 'text-stone-400'}">
+                                    ${escapeHtml(qText)}
+                                  </span>
+                                  ${stObj ? `
+                                    <span class="ml-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">
+                                      ${stObj.emoji} ${stObj.label}
+                                    </span>
+                                  ` : ''}
+                                </div>
+                                <span class="text-xs font-bold shrink-0 px-2 py-0.5 rounded-lg ${
+                                  qDone ? 'bg-emerald-100 text-emerald-800' : 'bg-stone-200/70 text-stone-400'
+                                }">
+                                  ${qDone ? '완료' : '미완료'}
+                                </span>
+                              </li>
+                            `;
+                          }).join('')}
+                        </ul>
+                      </section>
+                    `;
+                  }).join('')}
+                </div>
+              ` : `
+                <!-- 탭 2: 나의 정체성 요정 도감 (알 부화 과정 + 5개 마을별 모습 수집 도감) -->
+                <div class="space-y-6">
+                  <!-- 1) 알에서 요정으로 부화한 과정 -->
+                  <section class="bg-white/95 rounded-3xl p-5 sm:p-6 border-2 border-amber-200 shadow-xs">
+                    <h3 class="font-display text-xl sm:text-2xl text-amber-950 mb-1 flex items-center gap-2">
+                      <span>🥚</span>
+                      <span>${season.name}의 부화 성장 과정 (나 마을)</span>
+                    </h3>
+                    <p class="text-xs sm:text-sm text-stone-500 mb-4">
+                      나 마을의 질문 3개를 완료하면 알에서 나만의 정체성 요정이 깨어나요!
+                    </p>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                      ${hatchSteps.map(step => `
+                        <div class="rounded-2xl p-3 border-2 text-center flex flex-col items-center justify-between ${
+                          step.unlocked
+                            ? 'bg-amber-50/70 border-amber-300'
+                            : 'bg-stone-100/80 border-stone-200'
+                        }">
+                          <div class="relative my-1">
+                            ${step.stage === 'hatched'
+                              ? renderFairySVG(state.seasonId, 'me', 'w-20 h-20', step.unlocked ? '' : 'fairy-silhouette')
+                              : renderHatchingStageSVG(state.seasonId, step.stage, 'w-20 h-24')
+                            }
+                            ${!step.unlocked ? `
+                              <span class="absolute inset-0 flex items-center justify-center font-display text-2xl text-stone-600">?</span>
+                            ` : ''}
+                          </div>
+                          <div>
+                            <p class="font-display text-sm text-stone-800">${step.label}</p>
+                            <p class="text-[11px] text-stone-500 mt-0.5">${step.unlocked ? '수집 완료 ✓' : step.desc}</p>
+                          </div>
+                        </div>
+                      `).join('')}
+                    </div>
+                  </section>
+
+                  <!-- 2) 5개 마을별 요정 모습 수집 도감 -->
+                  <section class="bg-white/95 rounded-3xl p-5 sm:p-6 border-2 border-amber-200 shadow-xs">
+                    <h3 class="font-display text-xl sm:text-2xl text-amber-950 mb-1 flex items-center gap-2">
+                      <span>✨</span>
+                      <span>마을별 정체성 요정 도감</span>
+                    </h3>
+                    <p class="text-xs sm:text-sm text-stone-500 mb-4">
+                      요정이 부화한 뒤 각 마을에 도착하면 그 마을의 이야기를 담은 특별한 소품을 지니게 돼요!
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
+                      ${VILLAGES.map((v, idx) => {
+                        // 나 마을은 부화 완료(3/3) 시 해금, 나머지 마을은 요정 부화 후 해당 마을 방문/도착(해금) 시 표시
+                        const discovered = idx === 0
+                          ? hatched
+                          : (hatched && isVillageUnlocked(idx));
+
+                        return `
+                          <div class="rounded-3xl p-4 border-2 flex flex-col items-center text-center transition ${
+                            discovered
+                              ? 'bg-gradient-to-b from-white to-amber-50/70 border-amber-300 shadow-xs'
+                              : 'bg-stone-100/90 border-stone-200'
+                          }">
+                            <span class="px-3 py-0.5 rounded-full text-xs font-bold mb-2 ${
+                              discovered ? 'bg-emerald-100 text-emerald-800' : 'bg-stone-200 text-stone-500'
+                            }">
+                              ${v.order}. ${v.name}
+                            </span>
+
+                            <div class="relative my-1 w-28 h-28 flex items-center justify-center">
+                              ${renderFairySVG(
+                                state.seasonId,
+                                v.id,
+                                'w-24 h-24',
+                                discovered ? '' : 'fairy-silhouette'
+                              )}
+                              ${!discovered ? `
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                  <span class="w-10 h-10 rounded-full bg-stone-700/80 text-white font-display text-xl flex items-center justify-center shadow">
+                                    ?
+                                  </span>
+                                </div>
+                              ` : ''}
+                            </div>
+
+                            <p class="font-display text-base text-stone-800 mt-1">
+                              ${discovered ? v.fairyPropLabel : '아직 만나지 못한 모습'}
+                            </p>
+                            <p class="text-xs text-stone-500 mt-0.5">
+                              ${discovered
+                                ? (isVillageCompleted(idx) ? '마을 탐색 완료 ✓' : '함께 여행 중!')
+                                : (idx === 0 ? '나 마을 3/3 완료 시 부화' : `${v.name}에 도착하면 공개돼요`)
+                              }
+                            </p>
+                          </div>
+                        `;
+                      }).join('')}
+                    </div>
+                  </section>
+                </div>
+              `}
+            </div>
+          </main>
+        </div>
+      `;
+    }
+
+    /**
+     * ============================================================================
+     * 화면 6: 전체 여행 완료 화면 (5개 마을 요정 성장 모습 나란히 표시)
+     * ============================================================================
+     */
+    function renderCompleteScreen() {
+      const season = SEASONS[state.seasonId] || SEASONS.spring;
+      return `
+        <div class="min-h-screen flex flex-col bg-gradient-to-b from-[#FEF6D8] via-[#FDECC8] to-[#E6F4FA]">
+          ${renderTopHUD('여행 완료!')}
+
+          <main class="flex-1 w-full max-w-3xl mx-auto px-4 py-6 sm:py-10 flex flex-col items-center justify-center">
+            <div class="clay-card w-full p-6 sm:p-10 border-4 border-amber-200 text-center relative overflow-hidden">
+              <div class="inline-flex items-center gap-2 clay-badge-red px-5 py-1.5 text-white font-display text-base sm:text-lg mb-4">
+                <span>🎉 전체 진행률 100% 달성!</span>
+              </div>
+
+              <h1 class="font-display text-3xl sm:text-5xl text-amber-950 leading-tight">
+                축하합니다, <span class="text-amber-600">${escapeHtml(state.nickname)}</span>님!<br />
+                5개 마을 여행을 모두 마쳤어요!
+              </h1>
+
+              <!-- 5개 마을에서 함께 성장한 정체성 요정 5종 나란히 배치 -->
+              <div class="bg-amber-50/95 rounded-3xl p-4 sm:p-6 border-2 border-amber-200 my-6">
+                <p class="font-display text-base sm:text-lg text-amber-950 mb-3">
+                  🧚 ${escapeHtml(state.nickname)}님과 함께 성장한 <span class="text-amber-600">${season.name}</span>의 발자취
+                </p>
+                <div class="grid grid-cols-5 gap-1.5 sm:gap-3">
+                  ${VILLAGES.map(v => `
+                    <div class="flex flex-col items-center bg-white rounded-2xl p-2 shadow-xs border border-emerald-200">
+                      ${renderFairySVG(state.seasonId, v.id, 'w-14 h-14 sm:w-20 sm:h-20')}
+                      <span class="font-display text-xs sm:text-sm text-stone-800 mt-1">${v.shortName}</span>
+                      <span class="text-[10px] sm:text-xs font-bold text-emerald-600">완료 ✓</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- 요청된 여행 완료 축하 메시지 -->
+              <div class="bg-white/95 rounded-2xl p-5 sm:p-6 border-2 border-rose-200/80 text-stone-700 leading-relaxed text-sm sm:text-base mb-7 shadow-xs">
+                <p class="font-display text-lg sm:text-xl text-rose-600 mb-2">
+                  💌 ${season.name}이 전하는 완주 축하 메시지
+                </p>
+                <p class="font-medium text-stone-800 text-base sm:text-lg leading-relaxed">
+                  “다섯 개의 마을을 여행하며 나만의 이야기를 발견했어요. 처음에는 작은 알이었던 요정도 여러분과 함께 성장했답니다. 앞으로도 나만의 이야기를 계속 만들어 가세요!”
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                <button
+                  type="button"
+                  onclick="goToJournal()"
+                  class="clay-btn-yellow py-4 px-5 rounded-2xl font-display text-lg sm:text-xl text-amber-950 flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <span>📓 여행 일지 & 도감 보기</span>
+                </button>
+
+                <button
+                  type="button"
+                  onclick="goToCamper()"
+                  class="clay-btn-wood py-4 px-5 rounded-2xl font-display text-lg sm:text-xl text-white flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <span>🚐 캠핑카로 돌아가기</span>
+                </button>
+              </div>
+            </div>
+          </main>
+        </div>
+      `;
+    }
+
+    /**
+     * ============================================================================
+     * 캠핑카 내 요정 클릭 시 열리는 '나의 정체성 요정' 상세 팝업
+     * ============================================================================
+     */
+    function openFairyPopupModal() {
+      const season = SEASONS[state.seasonId] || SEASONS.spring;
+      const hatched = isFairyHatched();
+      const meDone = getVillageCompletedCount(0);
+      const currentVillage = VILLAGES[state.currentVillageIndex];
+
+      const root = document.getElementById('modal-root');
+      const box = document.getElementById('modal-box');
+
+      box.innerHTML = `
+        <div class="flex items-center justify-between mb-3">
+          <span class="px-3 py-1 rounded-full text-xs font-bold border ${season.badgeClass}">
+            ${season.name}
+          </span>
+          <button
+            type="button"
+            onclick="closeModal()"
+            class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 font-bold flex items-center justify-center cursor-pointer"
+            aria-label="닫기"
+          >
+            ✕
+          </button>
+        </div>
+
+        <h3 class="font-display text-2xl sm:text-3xl text-amber-950 mb-1">
+          🧚 나의 정체성 요정
+        </h3>
+        <p class="text-xs sm:text-sm text-stone-500 mb-4">
+          ${escapeHtml(state.nickname)}님과 함께 여행하는 동반자예요!
+        </p>
+
+        <!-- 현재 요정/알 이미지 및 상태 요약 -->
+        <div class="bg-amber-50/90 rounded-3xl p-4 border-2 border-amber-200 flex flex-col items-center mb-4">
+          <div class="animate-fairy mb-2">
+            ${renderCurrentCompanionSVG(null, 'w-28 h-28 sm:w-32 sm:h-32')}
+          </div>
+          <div class="space-y-1 text-xs sm:text-sm text-stone-700">
+            <p><strong>배정된 계절:</strong> ${season.name} (${season.symbolName})</p>
+            <p><strong>부화 진행 상황:</strong> ${hatched ? '✨ 부화 완료! (100%)' : `🥚 부화 진행 중 (${meDone}/3 완료 · ${getHatchProgressPercent()}%)`}</p>
+            <p><strong>현재 여행 중인 마을:</strong> ${currentVillage.name}</p>
+          </div>
+        </div>
+
+        <!-- 지금까지 만난 마을별 요정 모습 -->
+        <div class="text-left mb-5">
+          <p class="font-display text-base text-amber-950 mb-2">
+            ✨ 지금까지 만난 마을별 요정 모습
+          </p>
+          <div class="grid grid-cols-5 gap-1.5">
+            ${VILLAGES.map((v, idx) => {
+              const discovered = idx === 0 ? hatched : (hatched && isVillageUnlocked(idx));
+              return `
+                <div class="rounded-2xl p-1.5 border text-center flex flex-col items-center ${
+                  discovered ? 'bg-white border-amber-300' : 'bg-stone-100 border-stone-200'
+                }">
+                  <div class="relative w-12 h-12 flex items-center justify-center">
+                    ${renderFairySVG(state.seasonId, v.id, 'w-11 h-11', discovered ? '' : 'fairy-silhouette')}
+                    ${!discovered ? '<span class="absolute inset-0 flex items-center justify-center font-display text-sm text-stone-600">?</span>' : ''}
+                  </div>
+                  <span class="font-display text-[11px] text-stone-700 mt-1">${v.shortName}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button
+            type="button"
+            onclick="closeModal(); goToJournalDex();"
+            class="py-3 px-3 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-display text-sm sm:text-base cursor-pointer"
+          >
+            📖 요정 도감 펼치기
+          </button>
+          <button
+            type="button"
+            onclick="closeModal()"
+            class="py-3 px-3 rounded-2xl clay-btn-yellow text-amber-950 font-display text-sm sm:text-base cursor-pointer"
+          >
+            확인
+          </button>
+        </div>
+      `;
+
+      root.classList.remove('hidden');
+      root.classList.add('flex');
+    }
+
+    /**
+     * ============================================================================
+     * 사용자 인터랙션 및 화면 전환 핸들러
+     * ============================================================================
+     */
+    function startJourneyFromEgg() {
+      setState({
+        currentScreen: 'camper_inside',
+        currentVillageIndex: 0,
+        activeVillageIndex: 0,
+        activeQuestionIndex: 0
+      });
+    }
+
+    function toggleCamperView() {
+      setState(prev => ({
+        currentScreen: prev.currentScreen === 'camper_outside' ? 'camper_inside' : 'camper_outside'
+      }));
+    }
+
+    function goToCamper() {
+      setState({ currentScreen: 'camper_inside' });
+    }
+
+    function goToMap() {
+      setState({ currentScreen: 'map' });
+    }
+
+    function goToJournal() {
+      setState({ currentScreen: 'journal', journalTab: 'records' });
+    }
+
+    function goToJournalDex() {
+      setState({ currentScreen: 'journal', journalTab: 'dex' });
+    }
+
+    function switchJournalTab(tab) {
+      setState({ journalTab: tab });
+    }
+
+    function continueJourney() {
+      if (isAllCompleted()) {
+        setState({ currentScreen: 'complete' });
+        launchConfetti();
+        return;
+      }
+      const vIdx = state.currentVillageIndex;
+      const firstUnfinished = state.completedQuestions[vIdx].findIndex(done => !done);
+      const qIdx = firstUnfinished !== -1 ? firstUnfinished : 0;
+      setState({
+        currentScreen: 'question',
+        activeVillageIndex: vIdx,
+        activeQuestionIndex: qIdx
+      });
+    }
+
+    function selectVillageOnMap(vIdx) {
+      if (!isVillageUnlocked(vIdx)) {
+        const prevVillageName = VILLAGES[vIdx - 1].name;
+        showMessageModal(
+          '🔒 아직 이동할 수 없어요',
+          `먼저 <strong>${prevVillageName}</strong>의 질문을 모두 완료해야 다음 마을로 캠핑카가 이동할 수 있어요!`
+        );
+        return;
+      }
+      const firstUnfinished = state.completedQuestions[vIdx].findIndex(done => !done);
+      const qIdx = firstUnfinished !== -1 ? firstUnfinished : 0;
+      setState({
+        currentScreen: 'question',
+        activeVillageIndex: vIdx,
+        activeQuestionIndex: qIdx
+      });
+    }
+
+    function openVillageQuestion(vIdx, qIdx) {
+      setState({
+        currentScreen: 'question',
+        activeVillageIndex: vIdx,
+        activeQuestionIndex: qIdx
+      });
+    }
+
+    function selectQuestionSticker(stickerId) {
+      const vIdx = state.activeVillageIndex;
+      const qIdx = state.activeQuestionIndex;
+      const updatedStickers = state.questionStickers.map((arr, i) =>
+        i === vIdx ? arr.map((val, j) => (j === qIdx ? (val === stickerId ? '' : stickerId) : val)) : [...arr]
+      );
+      setState({ questionStickers: updatedStickers });
+    }
+
+    // 질문 완료 처리 (중복 증가 방지 + 나 마을 2번째/3번째 질문 완료 시 부화 연출 연동)
+    function completeCurrentQuestion() {
+      const vIdx = state.activeVillageIndex;
+      const qIdx = state.activeQuestionIndex;
+      const wasAlreadyDone = state.completedQuestions[vIdx][qIdx];
+
+      // 이미 완료된 질문을 다시 누른 경우 부화/진행률 중복 증가 없이 유지
+      if (wasAlreadyDone) {
+        return;
+      }
+
+      const updated = state.completedQuestions.map((arr, i) =>
+        i === vIdx ? arr.map((val, j) => (j === qIdx ? true : val)) : [...arr]
+      );
+
+      // 나 마을(vIdx === 0) 질문 완료 개수 계산
+      const newMeDoneCount = updated[0].filter(Boolean).length;
+
+      if (vIdx === 0 && newMeDoneCount === 2) {
+        // 2번째 질문 완료 시: 50% 단계 -> 75% 단계 순차 애니메이션 연출
+        setState({
+          completedQuestions: updated,
+          hatchAnimStage: 'step50'
+        });
+        setTimeout(() => {
+          setState({ hatchAnimStage: 'step75' });
+          setTimeout(() => {
+            setState({ hatchAnimStage: 'none' });
+          }, 950);
+        }, 750);
+      } else if (vIdx === 0 && newMeDoneCount === 3) {
+        // 3번째 질문 완료 시: 꽃가루 축하 연출과 함께 완전 부화!
+        setState({
+          completedQuestions: updated,
+          hatchAnimStage: 'none'
+        });
+        launchConfetti();
+      } else {
+        setState({ completedQuestions: updated });
+      }
+    }
+
+    function prevQuestion() {
+      if (state.activeQuestionIndex > 0) {
+        setState(prev => ({ activeQuestionIndex: prev.activeQuestionIndex - 1 }));
+      }
+    }
+
+    function nextQuestion() {
+      const vIdx = state.activeVillageIndex;
+      const qIdx = state.activeQuestionIndex;
+      if (!state.completedQuestions[vIdx][qIdx]) return;
+      if (qIdx < VILLAGES[vIdx].questions.length - 1) {
+        setState({ activeQuestionIndex: qIdx + 1 });
+      }
+    }
+
+    function moveToNextVillage() {
+      const vIdx = state.activeVillageIndex;
+      const qIdx = state.activeQuestionIndex;
+      if (!state.completedQuestions[vIdx][qIdx]) return;
+
+      if (vIdx < VILLAGES.length - 1) {
+        const nextVIdx = vIdx + 1;
+        const newCurrentVIdx = Math.max(state.currentVillageIndex, nextVIdx);
+        setState({
+          currentVillageIndex: newCurrentVIdx,
+          activeVillageIndex: nextVIdx,
+          activeQuestionIndex: 0,
+          currentScreen: 'question'
+        });
+      } else {
+        setState({ currentScreen: 'complete' });
+        launchConfetti();
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 모달 및 전체 초기화 로직 (닉네임, 생년월일, 요정 배정, 부화 상태, 마을 기록 전체 초기화)
+     * ============================================================================
+     */
+    function showMessageModal(title, htmlMessage) {
+      const root = document.getElementById('modal-root');
+      const box = document.getElementById('modal-box');
+      box.innerHTML = `
+        <div class="text-3xl mb-2">🚐</div>
+        <h3 class="font-display text-2xl text-amber-950 mb-2">${title}</h3>
+        <p class="text-stone-600 text-sm sm:text-base leading-relaxed mb-6">${htmlMessage}</p>
+        <button
+          type="button"
+          onclick="closeModal()"
+          class="w-full clay-btn-yellow py-3 rounded-2xl font-display text-lg text-amber-950 cursor-pointer"
+        >
+          확인
+        </button>
+      `;
+      root.classList.remove('hidden');
+      root.classList.add('flex');
+    }
+
+    function confirmResetApp() {
+      const root = document.getElementById('modal-root');
+      const box = document.getElementById('modal-box');
+      box.innerHTML = `
+        <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-2xl">
+          🔄
+        </div>
+        <h3 class="font-display text-2xl text-stone-800 mb-2">처음부터 다시 시작할까요?</h3>
+        <p class="text-stone-600 text-sm sm:text-base leading-relaxed mb-6">
+          지금까지 입력한 <strong>닉네임, 생년월일, 정체성 요정 배정 및 부화 상태</strong>와<br />
+          <strong>모든 마을의 질문 완료 기록</strong>이 완전히 초기화됩니다.
+        </p>
+        <div class="grid grid-cols-2 gap-3">
+          <button
+            type="button"
+            onclick="closeModal()"
+            class="py-3 px-4 rounded-2xl bg-stone-200 hover:bg-stone-300 text-stone-800 font-display text-base sm:text-lg cursor-pointer"
+          >
+            취소
+          </button>
+          <button
+            type="button"
+            onclick="executeFullReset()"
+            class="py-3 px-4 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-display text-base sm:text-lg shadow-md cursor-pointer"
+          >
+            네, 초기화할게요
+          </button>
+        </div>
+      `;
+      root.classList.remove('hidden');
+      root.classList.add('flex');
+    }
+
+    function closeModal() {
+      const root = document.getElementById('modal-root');
+      root.classList.add('hidden');
+      root.classList.remove('flex');
+    }
+
+    function executeFullReset() {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {
+        console.error('초기화 스토리지 삭제 오류:', e);
+      }
+      state = createInitialState();
+      closeModal();
+      render();
+    }
+
+    function launchConfetti() {
+      const colors = ['#FBD15B', '#E25B45', '#74C67A', '#6EB5FF', '#AD82E3'];
+      for (let i = 0; i < 42; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece rounded-sm';
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.width = (8 + Math.random() * 8) + 'px';
+        el.style.height = (8 + Math.random() * 12) + 'px';
+        el.style.backgroundColor = colors[i % colors.length];
+        el.style.animationDuration = (2.4 + Math.random() * 2.2) + 's';
+        el.style.animationDelay = (Math.random() * 0.6) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 5000);
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 메인 렌더링 및 이벤트 바인딩
+     * ============================================================================
+     */
+    function render() {
+      const appEl = document.getElementById('app');
+      if (!appEl) return;
+
+      if (!state.isRegistered) {
+        appEl.innerHTML = renderOnboardingScreen();
+        bindOnboardingForm();
+        return;
+      }
+
+      switch (state.currentScreen) {
+        case 'egg_discovery':
+          appEl.innerHTML = renderEggDiscoveryScreen();
+          break;
+        case 'camper_inside':
+        case 'camper_outside':
+          appEl.innerHTML = renderCamperMainScreen();
+          break;
+        case 'map':
+          appEl.innerHTML = renderMapScreen();
+          break;
+        case 'question':
+          appEl.innerHTML = renderQuestionScreen();
+          break;
+        case 'journal':
+          appEl.innerHTML = renderJournalScreen();
+          break;
+        case 'complete':
+          appEl.innerHTML = renderCompleteScreen();
+          break;
+        default:
+          appEl.innerHTML = renderCamperMainScreen();
+      }
+    }
+
+    function bindOnboardingForm() {
+      const form = document.getElementById('onboarding-form');
+      if (!form) return;
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nickInput = document.getElementById('input-nickname');
+        const birthInput = document.getElementById('input-birthdate');
+        const errorEl = document.getElementById('onboarding-error');
+
+        const nickname = nickInput.value.trim();
+        const birthdate = birthInput.value;
+
+        if (!nickname) {
+          errorEl.textContent = '여행에서 사용할 닉네임을 입력해 주세요!';
+          errorEl.classList.remove('hidden');
+          nickInput.focus();
+          return;
+        }
+        if (!birthdate) {
+          errorEl.textContent = '생년월일을 선택해 주세요!';
+          errorEl.classList.remove('hidden');
+          birthInput.focus();
+          return;
+        }
+
+        const assignedSeasonId = getSeasonFromBirthdate(birthdate);
+
+        errorEl.classList.add('hidden');
+        setState({
+          isRegistered: true,
+          nickname,
+          birthdate,
+          seasonId: assignedSeasonId,
+          currentScreen: 'egg_discovery',
+          currentVillageIndex: 0,
+          activeVillageIndex: 0,
+          activeQuestionIndex: 0
+        });
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      render();
+    });
+  </script>
+</body>
+</html>
